@@ -1,0 +1,67 @@
+<script>
+  import { saveDeviceId } from '../lib/spotify/player.js';
+  import { go } from '../lib/ui.svelte.js';
+
+  // error: { kind, message, devices }
+  let { error, onretry, onskip } = $props();
+
+  function choose(d) {
+    saveDeviceId(d.id);
+    onretry?.();
+  }
+</script>
+
+<div class="panel help">
+  {#if error.kind === 'notfound'}
+    <h3>Song nicht gefunden</h3>
+    <p>{error.message} Er wird ohne Wertung übersprungen.</p>
+    <div class="row"><button class="btn primary" onclick={onskip}>Nächster Song</button></div>
+  {:else if error.kind === 'login'}
+    <h3>Nicht mit Spotify verbunden</h3>
+    <p>Bitte zuerst in den Einstellungen bei Spotify anmelden.</p>
+    <div class="row"><button class="btn primary" onclick={() => go('settings')}>Zu den Einstellungen</button></div>
+  {:else if error.kind === 'premium'}
+    <h3>Spotify Premium nötig</h3>
+    <p>Die Fernsteuerung funktioniert nur mit einem Premium-Konto.</p>
+  {:else if error.kind === 'choose'}
+    <h3>Auf welchem Gerät soll die Musik laufen?</h3>
+    <p class="muted">Wähle das iPad (die Spotify-App, die mit der Box verbunden ist).</p>
+    <div class="grid">
+      {#each error.devices.filter((d) => !d.is_restricted) as d}
+        <button class="btn block" onclick={() => choose(d)}>
+          {d.type === 'Tablet' ? '📱' : d.type === 'Speaker' ? '🔊' : d.type === 'Computer' ? '💻' : '🎵'}
+          {d.name}
+        </button>
+      {/each}
+    </div>
+  {:else}
+    <h3>Spotify-App nicht erreichbar</h3>
+    <p class="muted">{error.message}</p>
+    <ol class="steps">
+      <li>Box per Bluetooth mit dem iPad verbinden.</li>
+      <li>
+        Die <strong>Spotify-App</strong> auf dem iPad öffnen (gleiches Konto wie hier).
+        <a href="spotify:" class="btn small cyan" style="margin-left:8px">Spotify öffnen</a>
+      </li>
+      <li>Dort irgendeinen Song kurz starten und gleich wieder <strong>pausieren</strong>. So meldet sich die App bei Spotify an.</li>
+      <li>Zurück zum Quiz wechseln und auf „Nochmal versuchen“ tippen.</li>
+    </ol>
+    <p class="small muted">
+      Tipp: Spotify schläft nach einigen Minuten ohne Musik ein. Dann einfach Schritt 2–4 wiederholen.
+    </p>
+  {/if}
+  {#if error.kind !== 'notfound'}
+    <div class="row" style="margin-top:12px">
+      <button class="btn primary" onclick={onretry}>Nochmal versuchen</button>
+      {#if onskip}<button class="btn ghost" onclick={onskip}>Song überspringen</button>{/if}
+    </div>
+  {/if}
+</div>
+
+<style>
+  .help {
+    max-width: 680px;
+    margin: 0 auto;
+    text-align: left;
+  }
+</style>

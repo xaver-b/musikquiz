@@ -1,0 +1,327 @@
+@import '@fontsource/bungee/400.css';
+@import '@fontsource-variable/outfit';
+
+:root {
+  --bg: #0a0612;
+  --bg2: #140b24;
+  --panel: rgba(255, 255, 255, 0.055);
+  --panel-strong: rgba(255, 255, 255, 0.1);
+  --line: rgba(255, 255, 255, 0.14);
+  --text: #f6f1ff;
+  --muted: #b3a6cc;
+  --pink: #ff2bd6;
+  --cyan: #22e6ff;
+  --lime: #b6ff3b;
+  --yellow: #ffe14d;
+  --orange: #ff8a3d;
+  --violet: #a774ff;
+  --red: #ff4d6d;
+  --radius: 22px;
+  --display: 'Bungee', 'Outfit Variable', system-ui, sans-serif;
+  --body: 'Outfit Variable', system-ui, -apple-system, sans-serif;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--body);
+  font-size: 19px;
+  line-height: 1.4;
+  -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
+  overscroll-behavior: none;
+}
+
+body {
+  background:
+    radial-gradient(1200px 700px at 10% -10%, rgba(255, 43, 214, 0.18), transparent 60%),
+    radial-gradient(1000px 700px at 110% 10%, rgba(34, 230, 255, 0.14), transparent 60%),
+    radial-gradient(900px 600px at 50% 120%, rgba(167, 116, 255, 0.18), transparent 60%),
+    var(--bg);
+  background-attachment: fixed;
+}
+
+#app {
+  min-height: 100dvh;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--display);
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  line-height: 1.1;
+  margin: 0 0 0.5em;
+}
+
+h1 {
+  font-size: clamp(2.2rem, 6vw, 4rem);
+}
+h2 {
+  font-size: clamp(1.5rem, 3.6vw, 2.2rem);
+}
+h3 {
+  font-size: 1.2rem;
+}
+
+p {
+  margin: 0 0 0.8em;
+}
+
+a {
+  color: var(--cyan);
+}
+
+.neon-pink {
+  color: var(--pink);
+  text-shadow: 0 0 10px rgba(255, 43, 214, 0.8), 0 0 30px rgba(255, 43, 214, 0.5);
+}
+.neon-cyan {
+  color: var(--cyan);
+  text-shadow: 0 0 10px rgba(34, 230, 255, 0.8), 0 0 30px rgba(34, 230, 255, 0.45);
+}
+
+.screen {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: calc(18px + var(--safe-top)) 22px calc(28px + var(--safe-bottom));
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 20px;
+  backdrop-filter: blur(8px);
+}
+
+.row {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.grid {
+  display: grid;
+  gap: 16px;
+}
+
+.muted {
+  color: var(--muted);
+}
+.small {
+  font-size: 0.85rem;
+}
+.center {
+  text-align: center;
+}
+.spacer {
+  flex: 1;
+}
+
+/* Buttons */
+button,
+.btn {
+  font: inherit;
+  color: inherit;
+  border: none;
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 60px;
+  padding: 12px 26px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 1.1rem;
+  background: var(--panel-strong);
+  border: 2px solid var(--line);
+  text-decoration: none;
+  transition:
+    transform 0.12s ease,
+    box-shadow 0.2s ease,
+    background 0.2s ease;
+}
+.btn:active {
+  transform: scale(0.96);
+}
+.btn:disabled {
+  opacity: 0.4;
+  pointer-events: none;
+}
+.btn.primary {
+  background: linear-gradient(135deg, var(--pink), #b02bff);
+  border-color: transparent;
+  box-shadow:
+    0 0 24px rgba(255, 43, 214, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  color: #fff;
+}
+.btn.cyan {
+  background: linear-gradient(135deg, #18c8ff, #2af5d0);
+  border-color: transparent;
+  color: #041318;
+  box-shadow: 0 0 24px rgba(34, 230, 255, 0.5);
+}
+.btn.ghost {
+  background: transparent;
+}
+.btn.big {
+  min-height: 76px;
+  font-size: 1.35rem;
+  padding: 16px 36px;
+}
+.btn.block {
+  width: 100%;
+}
+.btn.small {
+  min-height: 46px;
+  padding: 8px 18px;
+  font-size: 0.95rem;
+}
+
+.icon-btn {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  display: inline-grid;
+  place-items: center;
+  background: var(--panel-strong);
+  border: 2px solid var(--line);
+  font-size: 1.4rem;
+}
+
+/* Chips (Mehrfachauswahl) */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.chip {
+  min-height: 52px;
+  padding: 10px 20px;
+  border-radius: 999px;
+  border: 2px solid var(--line);
+  background: transparent;
+  font-weight: 600;
+  font-size: 1rem;
+  transition: all 0.15s ease;
+}
+.chip.on {
+  border-color: var(--cyan);
+  background: rgba(34, 230, 255, 0.15);
+  box-shadow: 0 0 16px rgba(34, 230, 255, 0.35);
+}
+
+/* Eingaben */
+input,
+select,
+textarea {
+  font: inherit;
+  color: var(--text);
+  background: rgba(0, 0, 0, 0.35);
+  border: 2px solid var(--line);
+  border-radius: 16px;
+  padding: 12px 16px;
+  min-height: 56px;
+  width: 100%;
+  outline: none;
+}
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--cyan);
+  box-shadow: 0 0 0 4px rgba(34, 230, 255, 0.2);
+}
+label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.stepper {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.stepper output {
+  min-width: 3.2ch;
+  text-align: center;
+  font-family: var(--display);
+  font-size: 1.4rem;
+}
+
+.badge {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  background: rgba(255, 225, 77, 0.18);
+  color: var(--yellow);
+  border: 1px solid rgba(255, 225, 77, 0.4);
+}
+.badge.ok {
+  background: rgba(182, 255, 59, 0.15);
+  color: var(--lime);
+  border-color: rgba(182, 255, 59, 0.4);
+}
+.badge.bad {
+  background: rgba(255, 77, 109, 0.15);
+  color: var(--red);
+  border-color: rgba(255, 77, 109, 0.4);
+}
+
+.notice {
+  border-left: 4px solid var(--yellow);
+  background: rgba(255, 225, 77, 0.08);
+  padding: 14px 18px;
+  border-radius: 12px;
+}
+
+ol.steps {
+  padding-left: 1.3em;
+}
+ol.steps li {
+  margin-bottom: 0.6em;
+}
+
+@media (max-width: 700px) {
+  html,
+  body {
+    font-size: 17px;
+  }
+  .screen {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

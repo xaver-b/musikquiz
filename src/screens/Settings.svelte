@@ -1,0 +1,190 @@
+<script>
+  import { login, logout, isLoggedIn, getClientId, setClientId, redirectUri } from '../lib/spotify/auth.js';
+  import { getDevices, saveDeviceId, getSavedDeviceId, playTrack, pause } from '../lib/spotify/player.js';
+  import { resolveSong } from '../lib/spotify/resolve.js';
+  import { builtinSongs } from '../lib/library.js';
+  import { go, toast } from '../lib/ui.svelte.js';
+  import Equalizer from '../components/Equalizer.svelte';
+
+  let clientId = $state(getClientId());
+  let loggedIn = $state(isLoggedIn());
+  let devices = $state(null);
+  let selected = $state(getSavedDeviceId());
+  let testing = $state(false);
+  let testPlaying = $state(false);
+  let busy = $state(false);
+
+  function saveClient() {
+    setClientId(clientId);
+    toast('Client-ID gespeichert.');
+  }
+
+  async function doLogin() {
+    saveClient();
+    try {
+      await login();
+    } catch (e) {
+      toast(e.message, 'error');
+    }
+  }
+
+  function doLogout() {
+    logout();
+    loggedIn = false;
+  }
+
+  async function loadDevices() {
+    busy = true;
+    try {
+      devices = await getDevices();
+    } catch (e) {
+      toast(e.message, 'error');
+    } finally {
+      busy = false;
+    }
+  }
+
+  function choose(id) {
+    selected = id;
+    saveDeviceId(id);
+  }
+
+  // Testsong: ein zufälliger Song aus der Liste – Titel wird NICHT angezeigt
+  async function testPlay() {
+    testing = true;
+    try {
+      const pool = builtinSongs();
+      const song = pool[Math.floor(Math.random() * pool.length)];
+      const info = await resolveSong(song);
+      if (!info) throw new Error('Testsong nicht gefunden, bitte nochmal versuchen.');
+      await playTrack(info.id);
+      testPlaying = true;
+      toast('Läuft! Hörst du die Musik aus der Box?');
+    } catch (e) {
+      toast(e.message, 'error', 6000);
+      loadDevices();
+    } finally {
+      testing = false;
+    }
+  }
+
+  async function testStop() {
+    await pause().catch(() => {});
+    testPlaying = false;
+  }
+
+  function copy(text) {
+    navigator.clipboard?.writeText(text).then(() => toast('Kopiert.'));
+  }
+</script>
+
+<div class="screen">
+  <div class="row"><button class="btn small" onclick={() => go('home')}>← Zurück</button></div>
+  <h2 style="margin-top:16px">Einstellungen</h2>
+
+  <section class="panel">
+    <h3>1. Spotify-App (Client-ID)</h3>
+    <p class="muted small">
+      Aus dem Spotify Developer Dashboard. Dort muss als Redirect-URI genau diese Adresse eingetragen sein:
+    </p>
+    <div class="row">
+      <code class="uri">{redirectUri()}</code>
+      <button class="btn small" onclick={() => copy(redirectUri())}>Kopieren</button>
+    </div>
+    <label for="cid" style="margin-top:14px">Client-ID</label>
+    <div class="row">
+      <input id="cid" bind:value={clientId} placeholder="z. B. 1a2b3c…" autocomplete="off" autocapitalize="off" spellcheck="false" style="flex:1" />
+      <button class="btn small" onclick={saveClient}>Speichern</button>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h3>2. Anmelden</h3>
+    {#if loggedIn}
+      <p><span class="badge ok">Verbunden</span></p>
+      <button class="btn small ghost" onclick={doLogout}>Abmelden</button>
+    {:else}
+      <p class="muted small">
+        Wichtig: Auf dem iPad die App zuerst „Zum Home-Bildschirm“ hinzufügen und dort öffnen, dann hier anmelden.
+        Die Home-Bildschirm-App hat einen eigenen Speicher.
+      </p>
+      <button class="btn primary" onclick={doLogin} disabled={!clientId.trim()}>Mit Spotify anmelden</button>
+    {/if}
+  </section>
+
+  <section class="panel">
+    <h3>3. Wiedergabegerät &amp; Test</h3>
+    <p class="muted small">
+      Öffne die Spotify-App auf dem iPad, starte kurz einen Song und pausiere ihn. Dann hier „Geräte suchen“.
+    </p>
+    <div class="row">
+      <button class="btn" onclick={loadDevices} disabled={!loggedIn || busy}>🔍 Geräte suchen</button>
+      <a class="btn cyan" href="spotify:">Spotify öffnen</a>
+    </div>
+    {#if devices}
+      {#if devices.length === 0}
+        <p class="notice" style="margin-top:12px">Kein Gerät gefunden. Ist die Spotify-App geöffnet und mit demselben Konto angemeldet?</p>
+      {:else}
+        <div class="grid" style="margin-top:12px">
+          {#each devices as d}
+            <button class={['dev', { on: selected === d.id }]} disabled={d.is_restricted} onclick={() => choose(d.id)}>
+              <strong>{d.name}</strong>
+              <span class="muted small">{d.type}{d.is_active ? ' · aktiv' : ''}{d.is_restricted ? ' · nicht steuerbar' : ''}</span>
+            </button>
+          {/each}
+        </div>
+      {/if}
+    {/if}
+    <div class="row" style="margin-top:14px">
+      <button class="btn primary" onclick={testPlay} disabled={!loggedIn || testing}>
+        {testing ? 'Starte …' : '▶ Testsong abspielen (geheim)'}
+      </button>
+      {#if testPlaying}<button class="btn" onclick={testStop}>⏸ Stopp</button>{/if}
+    </div>
+    {#if testPlaying}
+      <div style="margin-top:12px"><Equalizer /></div>
+      <p class="center muted small">Hier steht absichtlich kein Titel.</p>
+    {/if}
+  </section>
+
+  <section class="panel">
+    <h3>Titel geheim halten – iPad-Tipps</h3>
+    <ul class="small">
+      <li><strong>Autoplay aus:</strong> Spotify-App → Einstellungen → Wiedergabe → „Autoplay“ ausschalten. Sonst läuft nach dem Song etwas Neues.</li>
+      <li><strong>Nicht sperren:</strong> Die App hält das Display während des Spiels wach. Sicherer: Einstellungen → Anzeige &amp; Helligkeit → Automatische Sperre → „Nie“.</li>
+      <li><strong>Sperrbildschirm &amp; Kontrollzentrum</strong> zeigen Titel und Cover – das steuert iOS, nicht diese App. Nicht hineinwischen!</li>
+      <li><strong>Geführter Zugriff</strong> (Bedienungshilfen) sperrt das iPad auf diese App – so wechselt niemand versehentlich zu Spotify.</li>
+      <li>Andere Handys mit demselben Spotify-Konto zeigen „Läuft auf iPad“ mit Titel an.</li>
+    </ul>
+  </section>
+</div>
+
+<style>
+  section {
+    margin-bottom: 18px;
+  }
+  .uri {
+    background: rgba(0, 0, 0, 0.4);
+    padding: 10px 14px;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    word-break: break-all;
+    flex: 1;
+    font-size: 0.95rem;
+  }
+  .dev {
+    display: grid;
+    text-align: left;
+    padding: 14px 18px;
+    border-radius: 16px;
+    border: 2px solid var(--line);
+    background: rgba(255, 255, 255, 0.04);
+  }
+  .dev.on {
+    border-color: var(--cyan);
+    box-shadow: 0 0 16px rgba(34, 230, 255, 0.4);
+  }
+  ul li {
+    margin-bottom: 8px;
+  }
+</style>
