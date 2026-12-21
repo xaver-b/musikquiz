@@ -2,7 +2,7 @@
 import { allSongs, songById } from '../library.js';
 import { createDeck, drawNext, filterSongs } from './deck.js';
 import { scoreAnswer, ranking } from './scoring.js';
-import { createCard, correctCategories, markField, unmarkField, findBingo, canMarkAny } from './bingo.js';
+import { createCard, spinCategory, markField, unmarkField, findBingo, canMarkAny } from './bingo.js';
 import { isCorrectSlot, insertCard } from './timeline.js';
 
 const K_GAME = 'mq.game';
@@ -25,7 +25,7 @@ export const MODES = {
   bingo: {
     label: 'Musik-Bingo',
     icon: '🎯',
-    text: 'Jede richtige Kategorie = ein Kreuz in ihrer Farbe. Reihe, Spalte oder Diagonale voll gewinnt.',
+    text: 'Kugel drehen, Kategorie erraten, Feld in der Farbe ankreuzen. Wer zuerst eine Reihe voll hat, ruft BINGO!',
   },
   zeitleiste: {
     label: 'Zeitleiste',
@@ -42,7 +42,9 @@ export const DEFAULT_SETUP = {
   snippet: 10,
   points: { title: 3, artist: 3, words: 3 },
   end: { type: 'rounds', rounds: 10, target: 60 },
-  bingoTiming: 'stopp',
+  bingoLevel: 'leicht', // 'leicht' | 'schwer'
+  bingoCards: 'app', // 'app' = Karten in der App, 'papier' = eigene Karten auf dem Tisch
+  bingoRounds: 20,
   timelineGoal: 8,
 };
 
@@ -71,7 +73,14 @@ export function loadLastPlayers() {
   return read(K_PLAYERS, []);
 }
 
-export const store = $state({ game: read(K_GAME, null) });
+// Alte Bingo-Spiele (4×4-Karten von vor dem Glücksrad) passen nicht mehr zum neuen Ablauf
+function loadGame() {
+  const g = read(K_GAME, null);
+  if (g?.setup?.mode === 'bingo' && !g.setup.bingoLevel) return null;
+  return g;
+}
+
+export const store = $state({ game: loadGame() });
 
 export function save() {
   if (store.game) localStorage.setItem(K_GAME, JSON.stringify($state.snapshot(store.game)));
@@ -96,7 +105,7 @@ export function newGame(setup, players) {
     name: p.name.trim() || `Spieler ${i + 1}`,
     color: p.color,
     score: 0,
-    card: setup.mode === 'bingo' ? createCard() : null,
+    card: setup.mode === 'bingo' ? createCard(setup.bingoLevel) : null,
     timeline: [],
   }));
 
@@ -144,7 +153,8 @@ export function nextRound() {
   if (g.setup.mode === 'zeitleiste' && g.round > 1) g.turn = (g.turn + 1) % g.players.length;
   g.current = {
     songId: r.id,
-    phase: 'playing',
+    phase: g.setup.mode === 'bingo' ? 'spin' : 'playing',
+    category: null,
     answers: Object.fromEntries(
       g.players.map((p) => [p.id, { title: false, artist: false, words: false, genre: false, yearGuess: '' }]),
     ),
@@ -211,22 +221,52 @@ export function checkEnd() {
 
 // ---------- Bingo ----------
 
-export function previewCategories(playerId) {
-  return correctCategories(store.game.current.answers[playerId], currentSong());
+/** Kugel drehen: legt die Kategorie dieser Runde fest. */
+export function spin() {
+  const g = store.game;
+  const r = spinCategory(g.setup.bingoLevel);
+  g.current.category = r.category.id;
+  save();
+  return r;
 }
 
+export function toggleCorrect(playerId) {
+  const a = store.game.current.answers[playerId];
+  a.correct = !a.correct;
+  save();
+}
+
+/** Nach dem Aufdecken: Wer richtig lag, darf ein Feld in der Farbe ankreuzen. */
 export function commitBingo() {
   const g = store.game;
   const song = currentSong();
+  const cat = g.current.category;
   const credits = {};
-  for (const p of g.players) {
-    const cats = correctCategories(g.current.answers[p.id], song);
-    credits[p.id] = Object.fromEntries(cats.map((c) => [c, 1]));
-  }
+  for (const p of g.players) credits[p.id] = g.current.answers[p.id].correct ? { [cat]: 1 } : {};
   g.current.credits = credits;
+  g.history.push({ songId: song.id, category: cat, credits: $state.snapshot(credits) });
+  if (g.setup.bingoCards === 'papier') {
+    // Eigene Karten: Jeder kreuzt auf dem Tisch an, die App zählt nur mit.
+    for (const p of g.players) if (g.current.answers[p.id].correct) p.score += 1;
+    save();
+    return bingoNext();
+  }
   g.current.phase = 'mark';
-  g.history.push({ songId: song.id, credits: $state.snapshot(credits) });
   save();
+}
+
+/** Papier-Modus: Jemand ruft BINGO! */
+export function declareBingo(playerIds) {
+  const g = store.game;
+  g.winners = playerIds;
+  finish('bingo');
+}
+
+function bingoNext() {
+  const g = store.game;
+  if (g.round >= (g.setup.bingoRounds || 20)) return finish('rounds');
+  if (!g.deck.length) return finish('deck');
+  nextRound();
 }
 
 export function toggleMark(playerId, index) {
@@ -267,8 +307,7 @@ export function finishMarking() {
     g.winners = winners;
     return finish('bingo');
   }
-  if (!g.deck.length) return finish('deck');
-  nextRound();
+  bingoNext();
 }
 
 // ---------- Zeitleiste ----------

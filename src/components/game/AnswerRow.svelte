@@ -1,25 +1,14 @@
 <script>
   import { parseYear } from '../../lib/game/scoring.js';
-  import { categoryById } from '../../lib/game/bingo.js';
 
-  // variant: 'points' (Stopp/Schnell) oder 'bingo'
-  let { player, answer, song, variant = 'points', preview } = $props();
+  let { player, answer, song, preview } = $props();
 
   const hasWords = $derived(!!song.firstWords);
-  const toggles = $derived(
-    variant === 'bingo'
-      ? [
-          ['title', 'Titel'],
-          ['artist', 'Interpret'],
-          ...(hasWords ? [['words', '5 Wörter']] : []),
-          ['genre', 'Genre'],
-        ]
-      : [
-          ['title', 'Titel'],
-          ['artist', 'Interpret'],
-          ...(hasWords ? [['words', '5 Wörter']] : []),
-        ],
-  );
+  const toggles = $derived([
+    ['title', 'Titel'],
+    ['artist', 'Interpret'],
+    ...(hasWords ? [['words', '5 Wörter']] : []),
+  ]);
 
   const parsed = $derived(parseYear(answer.yearGuess));
   const invalidYear = $derived(answer.yearGuess !== '' && parsed === null);
@@ -41,7 +30,7 @@
       <button
         type="button"
         class={['tog', { on: answer[key] }]}
-        style="--tc:{variant === 'bingo' ? categoryById[key].color : 'var(--lime)'}"
+        style="--tc:var(--lime)"
         aria-pressed={answer[key]}
         onclick={() => (answer[key] = !answer[key])}
       >
@@ -66,20 +55,10 @@
   </div>
 
   <div class="result">
-    {#if variant === 'bingo'}
-      <div class="cats">
-        {#each preview as c}
-          <span class="cat" style="--cc:{categoryById[c].color}">{categoryById[c].label}</span>
-        {:else}
-          <span class="muted small">noch nichts</span>
-        {/each}
-      </div>
-    {:else}
-      <div class="pts">
-        <span class="total">{preview.total}</span>
-        <span class="small muted">Jahr: {preview.year}</span>
-      </div>
-    {/if}
+    <div class="pts">
+      <span class="total">{preview.total}</span>
+      <span class="small muted">Jahr: {preview.year}</span>
+    </div>
   </div>
 </div>
 
@@ -198,19 +177,5 @@
     font-size: 2.2rem;
     color: var(--yellow);
     line-height: 1;
-  }
-  .cats {
-    display: flex;
-    gap: 5px;
-    flex-wrap: wrap;
-    justify-content: flex-end;
-  }
-  .cat {
-    padding: 3px 9px;
-    border-radius: 999px;
-    font-size: 0.78rem;
-    font-weight: 700;
-    background: var(--cc);
-    color: #0a0612;
   }
 </style>

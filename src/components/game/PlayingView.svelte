@@ -3,13 +3,15 @@
   import Equalizer from '../Equalizer.svelte';
   import DeviceHelp from '../DeviceHelp.svelte';
   import TimelineBoard from './TimelineBoard.svelte';
+  import { categoryById } from '../../lib/game/bingo.js';
   import { store, currentSong, setPhase, skipSong, activePlayer, chooseSlot, revealTimeline } from '../../lib/game/state.svelte.js';
   import { playback, startSong, pauseSong, resumeSong, restartSong } from '../../lib/playback.svelte.js';
 
   const g = $derived(store.game);
   const mode = $derived(g.setup.mode);
-  const timed = $derived(mode === 'schnell' || (mode === 'bingo' && g.setup.bingoTiming === 'snippet'));
+  const timed = $derived(mode === 'schnell' || mode === 'bingo');
   const songId = $derived(g.current.songId);
+  const cat = $derived(g.current.category ? categoryById[g.current.category] : null);
 
   let remaining = $state(0);
   let timer = null;
@@ -89,6 +91,9 @@
     <DeviceHelp error={playback.error} onretry={begin} onskip={() => skipSong()} />
   {:else}
     <div class="stage">
+      {#if mode === 'bingo' && cat}
+        <p class="catline" style="--c:{cat.color}">{cat.label}</p>
+      {/if}
       <Equalizer playing={playback.status === 'playing'} />
       <p class="state">
         {#if playback.status === 'loading'}
@@ -133,7 +138,7 @@
         ⟲ Von vorn
       </button>
       {#if mode !== 'zeitleiste'}
-        <button class="btn small ghost" onclick={revealNow}>Ohne Stopp aufdecken</button>
+        <button class="btn small ghost" onclick={revealNow}>{timed ? 'Sofort aufdecken' : 'Ohne Stopp aufdecken'}</button>
       {/if}
       <button class="btn small ghost" onclick={() => skipSong()}>Song überspringen</button>
     </div>
@@ -148,6 +153,13 @@
   }
   .stage {
     text-align: center;
+  }
+  .catline {
+    font-family: var(--display);
+    font-size: clamp(1.4rem, 4.5vw, 2rem);
+    color: var(--c);
+    text-shadow: 0 0 18px var(--c);
+    margin-bottom: 10px;
   }
   .state {
     font-size: 1.4rem;

@@ -1,13 +1,15 @@
 <script>
   import { store } from '../lib/game/state.svelte.js';
-  import { createCard, BINGO_CATEGORIES, categoryById } from '../lib/game/bingo.js';
+  import { createCard, BINGO_LEVELS, levelCategories, categoryById } from '../lib/game/bingo.js';
   import { go } from '../lib/ui.svelte.js';
 
   // Karten des laufenden Bingo-Spiels – oder neue, leere Karten zum Ausdrucken
   const g = store.game;
   const fromGame = g?.setup.mode === 'bingo';
   let extra = $state(4);
-  const fresh = $derived(Array.from({ length: extra }, (_, i) => ({ name: `Karte ${i + 1}`, color: '#333', card: createCard() })));
+  let pickLevel = $state('leicht');
+  const level = $derived(fromGame ? g.setup.bingoLevel || 'leicht' : pickLevel);
+  const fresh = $derived(Array.from({ length: extra }, (_, i) => ({ name: `Karte ${i + 1}`, color: '#333', card: createCard(pickLevel) })));
   const cards = $derived(fromGame ? g.players : fresh);
 </script>
 
@@ -24,6 +26,10 @@
       Kein Bingo-Spiel aktiv: Hier sind zufällige Karten.
       Anzahl: <button class="btn small" onclick={() => (extra = Math.max(1, extra - 1))}>−</button> {extra}
       <button class="btn small" onclick={() => (extra = Math.min(12, extra + 1))}>+</button>
+      · Seite:
+      {#each Object.entries(BINGO_LEVELS) as [id, lv]}
+        <button class={['btn', 'small', { primary: pickLevel === id }]} onclick={() => (pickLevel = id)}>{lv.label}</button>
+      {/each}
     {/if}
     Auf dem iPad: Drucken → mit zwei Fingern auf die Vorschau aufziehen → Teilen → „In Dateien sichern“ ergibt ein PDF.
   </p>
@@ -33,26 +39,26 @@
   {#each cards as p}
     <div class="sheet">
       <div class="head">
-        <span class="brand">MUSIK · Bingo</span>
+        <span class="brand">MUSIK · Bingo · {BINGO_LEVELS[level].label}</span>
         <span class="pname" style="border-color:{p.color}">{p.name}</span>
       </div>
       <div class="board">
         {#each p.card as f}
           {const c = $derived(categoryById[f.cat])}
           <div class="cell" style="--c:{c.color}">
-            <span>{c.label}</span>
+            <span><em>{c.icon}</em>{c.short}</span>
             {#if f.marked}<b>✕</b>{/if}
           </div>
         {/each}
       </div>
       <div class="legend">
-        {#each BINGO_CATEGORIES as c}
+        {#each levelCategories(level) as c}
           <span><i style="background:{c.color}"></i>{c.label}</span>
         {/each}
       </div>
       <p class="rule">
-        Pro richtiger Kategorie ein Feld dieser Farbe ankreuzen. Jahr ±2 und Jahrzehnt zählen getrennt.
-        Reihe, Spalte oder Diagonale voll = BINGO!
+        Kugel drehen, Song hören, Karte umdrehen: Wer die gedrehte Kategorie richtig hatte, kreuzt ein Feld
+        dieser Farbe an. Reihe, Spalte oder Diagonale voll = BINGO!
       </p>
     </div>
   {/each}
@@ -61,7 +67,7 @@
 <style>
   .sheets {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
     gap: 24px;
     padding: 0 22px 40px;
     max-width: 1100px;
@@ -93,7 +99,7 @@
   }
   .board {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(5, minmax(0, 1fr));
     gap: 6px;
   }
   .cell {
@@ -106,10 +112,19 @@
     position: relative;
     text-align: center;
     font-weight: 700;
-    font-size: 0.8rem;
-    padding: 4px;
+    font-size: 0.68rem;
+    line-height: 1.1;
+    padding: 3px;
+    min-width: 0;
+    overflow: hidden;
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
+  }
+  .cell em {
+    display: block;
+    font-style: normal;
+    font-family: var(--display);
+    font-size: 1.1rem;
   }
   .cell b {
     position: absolute;
@@ -163,7 +178,7 @@
       break-after: page;
     }
     .cell {
-      font-size: 11pt;
+      font-size: 9pt;
     }
   }
 </style>

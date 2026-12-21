@@ -2,6 +2,8 @@
   import { onMount } from 'svelte';
   import PlayingView from '../components/game/PlayingView.svelte';
   import RevealView from '../components/game/RevealView.svelte';
+  import BingoReveal from '../components/game/BingoReveal.svelte';
+  import SpinView from '../components/game/SpinView.svelte';
   import RoundResult from '../components/game/RoundResult.svelte';
   import BingoMark from '../components/game/BingoMark.svelte';
   import TimelineReveal from '../components/game/TimelineReveal.svelte';
@@ -10,13 +12,24 @@
   import Scoreboard from '../components/Scoreboard.svelte';
   import BingoCard from '../components/BingoCard.svelte';
   import Podium from './Podium.svelte';
-  import { store, MODES, setPhase, finish, quitGame } from '../lib/game/state.svelte.js';
+  import { store, MODES, setPhase, finish, quitGame, declareBingo } from '../lib/game/state.svelte.js';
   import { pauseSong, resetPlayback } from '../lib/playback.svelte.js';
   import { ui, go, keepAwake } from '../lib/ui.svelte.js';
 
   const g = $derived(store.game);
   const phase = $derived(g?.current?.phase);
   const mode = $derived(g?.setup.mode);
+  const papier = $derived(mode === 'bingo' && g?.setup.bingoCards === 'papier');
+  let bingoPick = $state([]);
+
+  function callBingo() {
+    if (!bingoPick.length) return;
+    pauseSong();
+    resetPlayback();
+    declareBingo([...bingoPick]);
+    bingoPick = [];
+    ui.overlay = null;
+  }
 
   onMount(() => {
     keepAwake(true);
@@ -59,11 +72,13 @@
       <div class="info">
         <span class="mode">{MODES[mode].icon} {MODES[mode].label}</span>
         <span class="muted">
-          Song {g.round}{['stopp', 'schnell'].includes(mode) && g.setup.end.type === 'rounds' ? ` / ${g.setup.end.rounds}` : ''}
+          {mode === 'bingo' ? 'Runde' : 'Song'} {g.round}{['stopp', 'schnell'].includes(mode) && g.setup.end.type === 'rounds' ? ` / ${g.setup.end.rounds}` : mode === 'bingo' ? ` / ${g.setup.bingoRounds}` : ''}
         </span>
       </div>
       <span class="spacer"></span>
-      {#if mode === 'bingo'}
+      {#if papier}
+        <button class="btn small bingo-call" onclick={() => (ui.overlay = 'bingo')}>BINGO!</button>
+      {:else if mode === 'bingo'}
         <button class="btn small" onclick={() => (ui.overlay = 'cards')}>🎯 Karten</button>
       {:else if mode === 'zeitleiste'}
         <button class="btn small" onclick={() => (ui.overlay = 'cards')}>📅 Zeitleisten</button>
@@ -73,12 +88,16 @@
 
     <main>
       {#key g.current.songId}
-        {#if phase === 'playing'}
+        {#if phase === 'spin'}
+          <SpinView />
+        {:else if phase === 'playing'}
           <PlayingView />
         {:else if phase === 'countdown'}
           <Countdown seconds={g.setup.countdown} label="Stifte weg in …" ondone={() => setPhase('reveal')} />
         {:else if phase === 'reveal' && mode === 'zeitleiste'}
           <TimelineReveal />
+        {:else if phase === 'reveal' && mode === 'bingo'}
+          <BingoReveal />
         {:else if phase === 'reveal'}
           <RevealView />
         {:else if phase === 'scored'}
@@ -118,12 +137,34 @@
         {/if}
       </div>
     </div>
+  {:else if ui.overlay === 'bingo'}
+    <div class="overlay" role="dialog" aria-modal="true">
+      <div class="panel sheet menu">
+        <h2>Wer hat BINGO?</h2>
+        <p class="muted small">Eine volle Reihe, Spalte oder Diagonale? Kurz gemeinsam prüfen, dann antippen.</p>
+        {#each g.players as p (p.id)}
+          {const on = $derived(bingoPick.includes(p.id))}
+          <button
+            class={['btn', 'block', { pick: on }]}
+            style="--c:{p.color}"
+            onclick={() => (bingoPick = on ? bingoPick.filter((x) => x !== p.id) : [...bingoPick, p.id])}
+          >
+            {on ? '🎉 ' : ''}{p.name}
+          </button>
+        {/each}
+        <button class="btn primary block" disabled={!bingoPick.length} onclick={callBingo}>Gewonnen – Siegerehrung</button>
+        <button class="btn block ghost" onclick={() => ((bingoPick = []), (ui.overlay = null))}>Abbrechen</button>
+      </div>
+    </div>
   {:else if ui.overlay === 'menu'}
     <div class="overlay" role="dialog" aria-modal="true">
       <div class="panel sheet menu">
         <h2>Menü</h2>
         <button class="btn block" onclick={() => (ui.overlay = null)}>Zurück zum Spiel</button>
         <button class="btn block" onclick={endNow}>🏆 Spiel beenden &amp; Siegerehrung</button>
+        {#if papier}
+          <button class="btn block" onclick={() => (ui.overlay = 'bingo')}>🎉 Jemand hat BINGO!</button>
+        {/if}
         {#if mode === 'bingo'}
           <button class="btn block" onclick={() => go('print')}>🖨 Bingo-Karten drucken</button>
         {/if}
@@ -167,6 +208,17 @@
     width: min(460px, 100%);
     display: grid;
     gap: 12px;
+  }
+  .btn.pick {
+    background: var(--c);
+    color: #0a0612;
+    box-shadow: 0 0 20px var(--c);
+  }
+  .bingo-call {
+    background: var(--yellow);
+    color: #0a0612;
+    font-family: var(--display);
+    box-shadow: 0 0 18px rgba(255, 225, 77, 0.7);
   }
   .cards {
     display: grid;

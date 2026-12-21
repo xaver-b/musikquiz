@@ -46,6 +46,9 @@
 
 <div class="screen podium-screen">
   <p class="reason center">{reasonText[g.endReason] || ''}</p>
+  {#if g.setup.mode === 'bingo' && g.setup.bingoCards === 'papier' && g.endReason !== 'bingo'}
+    <p class="center muted">Niemand hat Bingo – gewertet wird, wer am öftesten richtig lag (= die meisten Kreuze).</p>
+  {/if}
   <h1 class="center neon-pink">
     {#if winners.length > 1}Gleichstand!{:else}{winners[0]?.name} gewinnt!{/if}
   </h1>
@@ -73,7 +76,7 @@
   {/if}
 
   {#if g.setup.mode === 'bingo'}
-    {const w = $derived(g.players.find((p) => findBingo(p.card)))}
+    {const w = $derived(g.players.find((p) => p.card && findBingo(p.card)))}
     {#if w}
       <div class="wincard">
         <BingoCard card={w.card} />
@@ -162,7 +165,7 @@
     height: 110px;
   }
   .wincard {
-    max-width: 380px;
+    max-width: 480px;
     margin: 0 auto 24px;
   }
   .full {

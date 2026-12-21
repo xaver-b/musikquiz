@@ -1,6 +1,11 @@
 <script>
   import { decadeLabel, decadeOf } from '../lib/game/deck.js';
-  let { song, flipped = false, compact = false } = $props();
+  import { categoryById, categoryAnswer } from '../lib/game/bingo.js';
+  // category: im Bingo die gedrehte Kategorie (wird oben mit Antwort hervorgehoben)
+  // onflip: Karte ist antippbar und dreht sich dann um
+  let { song, flipped = false, compact = false, category = null, onflip = null } = $props();
+  const cat = $derived(category ? categoryById[category] : null);
+  const ACT = { band: 'Band', solo: 'Solo', duett: 'Duett' };
 
   // Inhalt der Rückseite erst beim Aufdecken erzeugen – vorher steht er nirgends im Dokument.
   const lyricsUrl = $derived(
@@ -8,18 +13,27 @@
   );
 </script>
 
-<div class={['scene', { compact: compact }]}>
+<!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
+<div class={['scene', { compact: compact, withcat: !!cat, tappable: onflip && !flipped }]} onclick={() => !flipped && onflip?.()}>
   <div class={['card', { flipped: flipped }]}>
     <div class="face front">
       <div class="disc"><span>?</span></div>
-      <p class="muted">Tippe auf „Aufdecken“</p>
+      <p class="muted">{onflip ? 'Tippe auf die Karte zum Umdrehen' : 'Tippe auf „Aufdecken“'}</p>
     </div>
     <div class="face back">
       {#if flipped}
+      {#if cat}
+        <div class="catbar" style="--c:{cat.color}">
+          <span class="cl">{cat.label}</span>
+          <span class="ca">{categoryAnswer(cat.id, song)}</span>
+        </div>
+      {/if}
       <div class="year">{song.year}</div>
       <div class="title">{song.title}</div>
       <div class="artist">{song.artist}</div>
-      {#if song.firstWords}
+      {#if cat}
+        <!-- im Bingo keine Textzeile -->
+      {:else if song.firstWords}
         <div class="words">„{song.firstWords} …“</div>
       {:else}
         <div class="words muted">(keine erste-5-Wörter-Wertung)</div>
@@ -27,6 +41,7 @@
       <div class="meta">
         <span>{decadeLabel(decadeOf(song.year))}</span>
         <span>{song.genre}</span>
+        {#if song.act}<span>{ACT[song.act]}</span>{/if}
         {#if song.yearUncertain}<span class="badge" title={song.note || ''}>Jahr unsicher</span>{/if}
         {#if song.firstWordsUncertain}<span class="badge">Text unsicher</span>{/if}
       </div>
@@ -50,6 +65,37 @@
   }
   .compact .card {
     min-height: 300px;
+  }
+  .withcat .card {
+    min-height: 470px;
+  }
+  .tappable {
+    cursor: pointer;
+  }
+  .tappable .card:active {
+    transform: scale(0.97);
+  }
+  .catbar {
+    width: 100%;
+    display: grid;
+    gap: 2px;
+    padding: 10px 14px;
+    margin-bottom: 8px;
+    border-radius: 16px;
+    border: 3px solid var(--c);
+    background: color-mix(in srgb, var(--c) 22%, transparent);
+    box-shadow: 0 0 22px color-mix(in srgb, var(--c) 55%, transparent);
+  }
+  .cl {
+    font-weight: 800;
+    color: var(--c);
+    font-size: 1rem;
+  }
+  .ca {
+    font-family: var(--display);
+    font-size: clamp(1.5rem, 4.5vw, 2.2rem);
+    line-height: 1.1;
+    color: #fff;
   }
   .card.flipped {
     transform: rotateY(180deg);

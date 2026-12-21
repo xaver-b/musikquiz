@@ -1,4 +1,5 @@
 <script>
+  import { BINGO_LEVELS, levelCategories } from '../lib/game/bingo.js';
   import Stepper from '../components/Stepper.svelte';
   import { PLAYER_COLORS, MODES, loadSetup, loadLastPlayers, newGame, availableSongs, store } from '../lib/game/state.svelte.js';
   import { DECADES, GENRES, LANGUAGES, decadeLabel } from '../lib/game/deck.js';
@@ -92,20 +93,49 @@
     </div>
 
     <section class="panel opts">
-      {#if setup.mode === 'stopp' || (setup.mode === 'bingo' && setup.bingoTiming === 'stopp')}
+      {#if setup.mode === 'stopp'}
         <div class="opt"><span>Countdown nach „Stopp!“</span><Stepper bind:value={setup.countdown} min={0} max={30} suffix=" s" /></div>
       {/if}
       {#if setup.mode === 'bingo'}
         <div class="opt">
-          <span>Ablauf</span>
+          <span>Kartenseite</span>
           <div class="chips">
-            <button class={['chip', { on: setup.bingoTiming === 'stopp' }]} onclick={() => (setup.bingoTiming = 'stopp')}>Mit Stopp-Ruf</button>
-            <button class={['chip', { on: setup.bingoTiming === 'snippet' }]} onclick={() => (setup.bingoTiming = 'snippet')}>Feste Zeit</button>
+            {#each Object.entries(BINGO_LEVELS) as [id, lv]}
+              <button class={['chip', { on: setup.bingoLevel === id }]} onclick={() => (setup.bingoLevel = id)}>{lv.label}</button>
+            {/each}
           </div>
         </div>
+        <div class="cats">
+          {#each levelCategories(setup.bingoLevel) as c}
+            <span class="catchip" style="--c:{c.color}">{c.label}</span>
+          {/each}
+        </div>
+        <div class="opt">
+          <span>Bingo-Karten</span>
+          <div class="chips">
+            <button class={['chip', { on: setup.bingoCards === 'app' }]} onclick={() => (setup.bingoCards = 'app')}>In der App</button>
+            <button class={['chip', { on: setup.bingoCards === 'papier' }]} onclick={() => (setup.bingoCards = 'papier')}>Eigene Karten</button>
+          </div>
+        </div>
+        <p class="muted small hint">
+          {#if setup.bingoCards === 'app'}
+            Jeder bekommt eine 5×5-Karte in der App und kreuzt auf dem iPad an. Die App erkennt das Bingo.
+          {:else}
+            Ihr spielt mit Karten auf dem Tisch (gekauft oder über „Karten drucken“). Wer Bingo hat, ruft es – oben auf „BINGO!“ tippen.
+          {/if}
+        </p>
+        <div class="opt"><span>Runden</span><Stepper bind:value={setup.bingoRounds} min={1} max={100} /></div>
       {/if}
-      {#if setup.mode === 'schnell' || (setup.mode === 'bingo' && setup.bingoTiming === 'snippet')}
-        <div class="opt"><span>Song läuft</span><Stepper bind:value={setup.snippet} min={3} max={60} suffix=" s" /></div>
+      {#if setup.mode === 'schnell' || setup.mode === 'bingo'}
+        <div class="opt">
+          <span>Song läuft</span>
+          <div class="chips">
+            {#each [10, 15, 20, 30] as sec}
+              <button class={['chip', { on: setup.snippet === sec }]} onclick={() => (setup.snippet = sec)}>{sec} s</button>
+            {/each}
+            <Stepper bind:value={setup.snippet} min={3} max={90} suffix=" s" />
+          </div>
+        </div>
       {/if}
       {#if setup.mode === 'stopp' || setup.mode === 'schnell'}
         <div class="opt"><span>Punkte Titel</span><Stepper bind:value={setup.points.title} min={0} max={10} /></div>
@@ -249,5 +279,21 @@
   }
   .count.bad {
     color: var(--red);
+  }
+  .cats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .catchip {
+    border: 2px solid var(--c);
+    color: var(--c);
+    border-radius: 999px;
+    padding: 4px 10px;
+    font-weight: 700;
+    font-size: 0.9rem;
+  }
+  .hint {
+    margin: 0;
   }
 </style>

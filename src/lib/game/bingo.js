@@ -1,53 +1,93 @@
-// Musik-Bingo: 4×4-Karten mit farbigen Kategorien.
-import { decadeOf, shuffle } from './deck.js';
-import { parseYear } from './scoring.js';
+// Musik-Bingo: Kugel drehen → Kategorie → Song hören → richtig? → Feld in der Farbe ankreuzen.
+// 5×5-Karten, 5 Kategorien pro Stufe, jede Farbe 5-mal.
+import { decadeOf, decadeLabel, shuffle } from './deck.js';
 
-export const BINGO_SIZE = 4;
+export const BINGO_SIZE = 5;
 
-export const BINGO_CATEGORIES = [
-  { id: 'title', label: 'Titel', short: 'T', color: '#ff2bd6' },
-  { id: 'artist', label: 'Interpret', short: 'I', color: '#22e6ff' },
-  { id: 'year', label: 'Jahr ±2', short: 'J', color: '#ffe14d' },
-  { id: 'decade', label: 'Jahrzehnt', short: 'Z', color: '#ff8a3d' },
-  { id: 'words', label: 'Erste 5 Wörter', short: 'W', color: '#b6ff3b' },
-  { id: 'genre', label: 'Genre', short: 'G', color: '#a774ff' },
-];
+const GREEN = '#4ee06a';
+const PINK = '#ff3fb4';
+const YELLOW = '#ffe14d';
+const PURPLE = '#a774ff';
+const BLUE = '#3fd3ff';
 
-export const categoryById = Object.fromEntries(BINGO_CATEGORIES.map((c) => [c.id, c]));
+// Reihenfolge = Reihenfolge auf der Kugel. Farben passen zu klassischen Bingo-Karten mit 5 Farben.
+export const BINGO_LEVELS = {
+  leicht: {
+    label: 'Leicht',
+    categories: [
+      { id: 'act', label: 'Band oder Solo', short: 'Band / Solo', icon: '🎤', color: GREEN },
+      { id: 'before2000', label: 'Vor 2000?', short: 'Vor 2000?', icon: '⏳', color: PINK },
+      { id: 'year4', label: 'Jahr ±4', short: '±4 Jahre', icon: '4', color: YELLOW },
+      { id: 'decade', label: 'Jahrzehnt', short: 'Jahr\u00adzehnt', icon: '📅', color: PURPLE },
+      { id: 'year2', label: 'Jahr ±2', short: '±2 Jahre', icon: '2', color: BLUE },
+    ],
+  },
+  schwer: {
+    label: 'Schwer',
+    categories: [
+      { id: 'title', label: 'Titel', short: 'Titel', icon: '♫', color: GREEN },
+      { id: 'yearExact', label: 'Genaues Jahr', short: 'Genaues Jahr', icon: '◎', color: PINK },
+      { id: 'artist', label: 'Interpret', short: 'Inter\u00adpret', icon: '🎙', color: YELLOW },
+      { id: 'decade', label: 'Jahrzehnt', short: 'Jahr\u00adzehnt', icon: '📅', color: PURPLE },
+      { id: 'year3', label: 'Jahr ±3', short: '±3 Jahre', icon: '3', color: BLUE },
+    ],
+  },
+};
 
-/**
- * Erstellt eine Karte: 16 Felder, 4 Kategorien mit je 3 Feldern, 2 mit je 2.
- * Welche Kategorien nur 2 Felder haben, ist zufällig.
- */
-export function createCard(rng = Math.random) {
-  const cats = shuffle(BINGO_CATEGORIES.map((c) => c.id), rng);
+export const categoryById = Object.fromEntries(
+  Object.values(BINGO_LEVELS).flatMap((l) => l.categories.map((c) => [c.id, c])),
+);
+
+export function levelCategories(level = 'leicht') {
+  return (BINGO_LEVELS[level] || BINGO_LEVELS.leicht).categories;
+}
+
+/** Karte: 25 Felder, jede der 5 Kategorien genau 5-mal, zufällig verteilt. */
+export function createCard(level = 'leicht', rng = Math.random) {
   const fields = [];
-  cats.forEach((cat, i) => {
-    const n = i < 4 ? 3 : 2;
-    for (let k = 0; k < n; k++) fields.push(cat);
-  });
+  for (const c of levelCategories(level)) for (let k = 0; k < BINGO_SIZE; k++) fields.push(c.id);
   return shuffle(fields, rng).map((cat) => ({ cat, marked: false }));
 }
 
-/** Welche Kategorien hat ein Spieler in dieser Runde richtig? */
-export function correctCategories(answer, song) {
-  const cats = [];
-  if (answer.title) cats.push('title');
-  if (answer.artist) cats.push('artist');
-  const g = parseYear(answer.yearGuess);
-  if (g !== null) {
-    if (Math.abs(g - song.year) <= 2) cats.push('year');
-    if (decadeOf(g) === decadeOf(song.year)) cats.push('decade');
+/** Zufällige Kategorie der Stufe (die "Kugel"). Gibt Index und Kategorie zurück. */
+export function spinCategory(level = 'leicht', rng = Math.random) {
+  const cats = levelCategories(level);
+  const index = Math.floor(rng() * cats.length);
+  return { index, category: cats[index] };
+}
+
+const ACT_LABEL = { band: 'Band', solo: 'Solokünstler/in', duett: 'Duett (zwei Solokünstler)' };
+
+/** Die richtige Antwort zur Kategorie, so wie sie beim Aufdecken groß angezeigt wird. */
+export function categoryAnswer(catId, song) {
+  const y = song.year;
+  switch (catId) {
+    case 'act':
+      return ACT_LABEL[song.act] || '–';
+    case 'before2000':
+      return y < 2000 ? `Ja (${y})` : `Nein (${y})`;
+    case 'year4':
+      return `${y - 4} – ${y + 4}`;
+    case 'year3':
+      return `${y - 3} – ${y + 3}`;
+    case 'year2':
+      return `${y - 2} – ${y + 2}`;
+    case 'yearExact':
+      return String(y);
+    case 'decade':
+      return decadeLabel(decadeOf(y));
+    case 'title':
+      return song.title;
+    case 'artist':
+      return song.artist;
+    default:
+      return '';
   }
-  if (answer.words && song.firstWords) cats.push('words');
-  if (answer.genre) cats.push('genre');
-  return cats;
 }
 
 /**
  * Markiert ein Feld, wenn die Kategorie noch "Guthaben" hat.
  * credits: { [cat]: Anzahl erlaubter Kreuze }
- * Gibt { card, credits, ok } zurück (unverändertes Original bei ok=false).
  */
 export function markField(card, index, credits) {
   const field = card[index];
@@ -66,12 +106,11 @@ export function unmarkField(card, index, credits) {
   return { card: next, credits: { ...credits, [field.cat]: (credits[field.cat] || 0) + 1 }, ok: true };
 }
 
-/** Kann der Spieler mit seinem Guthaben überhaupt noch ein Feld ankreuzen? */
 export function canMarkAny(card, credits) {
   return card.some((f) => !f.marked && credits[f.cat] > 0);
 }
 
-/** Alle Gewinnlinien (4 Reihen, 4 Spalten, 2 Diagonalen) als Index-Listen. */
+/** Alle Gewinnlinien (Reihen, Spalten, 2 Diagonalen). */
 export function winningLines(size = BINGO_SIZE) {
   const lines = [];
   for (let r = 0; r < size; r++) lines.push([...Array(size)].map((_, c) => r * size + c));
@@ -81,8 +120,8 @@ export function winningLines(size = BINGO_SIZE) {
   return lines;
 }
 
-/** Liefert die erste volle Linie oder null. */
-export function findBingo(card, size = BINGO_SIZE) {
+export function findBingo(card) {
+  const size = Math.round(Math.sqrt(card.length));
   for (const line of winningLines(size)) {
     if (line.every((i) => card[i]?.marked)) return line;
   }

@@ -1,6 +1,5 @@
 <script>
-  import { categoryById } from '../lib/game/bingo.js';
-  import { findBingo } from '../lib/game/bingo.js';
+  import { categoryById, findBingo } from '../lib/game/bingo.js';
 
   // credits: erlaubte Kreuze dieser Runde je Kategorie (null = nur anzeigen)
   let { card, credits = null, ontap, size = 'normal' } = $props();
@@ -19,7 +18,8 @@
       onclick={() => ontap?.(i)}
       aria-label="{cat.label}{field.marked ? ', angekreuzt' : ''}"
     >
-      <span class="lbl">{cat.label}</span>
+      <span class="ico">{cat.icon}</span>
+      <span class="lbl">{cat.short}</span>
       {#if field.marked}<span class="x">✕</span>{/if}
     </button>
   {/each}
@@ -28,9 +28,9 @@
 <style>
   .board {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 10px;
-    width: min(520px, 100%);
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 8px;
+    width: min(560px, 100%);
     margin: 0 auto;
   }
   .board.small {
@@ -60,14 +60,33 @@
   }
   .lbl {
     font-weight: 700;
-    font-size: clamp(0.7rem, 1.8vw, 0.95rem);
+    font-size: clamp(0.55rem, 1.6vw, 0.85rem);
     color: var(--c);
     text-align: center;
     line-height: 1.1;
-    hyphens: auto;
+    hyphens: manual;
+  }
+  .cell {
+    align-content: center;
+    gap: 2px;
+    min-width: 0;
+    overflow: hidden;
+  }
+  .ico {
+    font-family: var(--display);
+    font-size: clamp(0.9rem, 3vw, 1.5rem);
+    color: var(--c);
+    line-height: 1;
+  }
+  .small .ico {
+    font-size: 0.8rem;
+  }
+  .cell.marked .ico {
+    color: #120822;
+    opacity: 0.5;
   }
   .small .lbl {
-    font-size: 0.55rem;
+    display: none;
   }
   .cell.can {
     box-shadow:

@@ -1,7 +1,7 @@
 <script>
   import { go } from '../lib/ui.svelte.js';
   import { YEAR_TABLE } from '../lib/game/scoring.js';
-  import { BINGO_CATEGORIES } from '../lib/game/bingo.js';
+  import { BINGO_LEVELS } from '../lib/game/bingo.js';
 </script>
 
 <div class="screen help">
@@ -42,13 +42,24 @@
 
   <section class="panel">
     <h3>🎯 Musik-Bingo</h3>
-    <p>Jeder hat eine 4×4-Karte. Die Farben stehen für Kategorien:</p>
-    <div class="chips">
-      {#each BINGO_CATEGORIES as c}<span class="cat" style="--cc:{c.color}">{c.label}</span>{/each}
-    </div>
-    <p style="margin-top:12px">
-      Für jede richtige Kategorie darf man <strong>ein</strong> Feld in dieser Farbe ankreuzen. Wer zuerst eine Reihe,
-      Spalte oder Diagonale voll hat, gewinnt. Karten gibt es auf dem iPad und zum Ausdrucken.
+    <ol class="steps">
+      <li><strong>Kugel drehen</strong> – das Glücksrad bleibt auf einer Kategorie stehen.</li>
+      <li><strong>Song abspielen</strong> – er läuft so viele Sekunden, wie eingestellt (z. B. 10 oder 15).</li>
+      <li>Jeder schreibt seine Antwort zur Kategorie auf.</li>
+      <li><strong>Karte umdrehen</strong> – Jahr, Titel, Interpret und die Lösung zur Kategorie erscheinen.</li>
+      <li>Wer richtig lag, kreuzt auf seiner 5×5-Karte <strong>ein</strong> Feld in der Farbe der Kategorie an.</li>
+      <li>Wer zuerst eine Reihe, Spalte oder Diagonale voll hat, ruft <strong>BINGO!</strong> und gewinnt.</li>
+    </ol>
+    {#each Object.values(BINGO_LEVELS) as lv}
+      <p style="margin:12px 0 6px"><strong>{lv.label}</strong></p>
+      <div class="chips">
+        {#each lv.categories as c}<span class="cat" style="--cc:{c.color}">{c.label}</span>{/each}
+      </div>
+    {/each}
+    <p class="small muted" style="margin-top:12px">
+      „Band oder Solo“: Ist es eine Band oder ein/e Solokünstler/in? „Vor 2000?“: Erschien der Song vor dem Jahr 2000?
+      „Jahr ±4“: Das geschätzte Jahr darf höchstens 4 Jahre daneben liegen. Karten gibt es in der App oder zum
+      Ausdrucken (Menü → Bingo-Karten drucken). Mit eigenen Karten tippt ihr oben auf „BINGO!“, sobald jemand gewonnen hat.
     </p>
   </section>
 

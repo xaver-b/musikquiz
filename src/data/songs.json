@@ -9,7 +9,8 @@
     "genre": "Rock",
     "language": "en",
     "firstWords": "Deep down in Louisiana close",
-    "firstWordsUncertain": false
+    "firstWordsUncertain": false,
+    "act": "solo"
   },
   {
     "id": "s002",
@@ -21,7 +22,8 @@
     "genre": "Pop",
     "language": "other",
     "firstWords": "Penso che un sogno così",
-    "firstWordsUncertain": false
+    "firstWordsUncertain": false,
+    "act": "solo"
   },
   {
     "id": "s003",
@@ -33,7 +35,8 @@
     "genre": "Pop",
     "language": "other",
     "firstWords": "Non rien de rien non",
-    "firstWordsUncertain": false
+    "firstWordsUncertain": false,
+    "act": "solo"
   },
   {
     "id": "s004",
@@ -45,7 +48,8 @@
     "genre": "Soul, R&B & Disco",
     "language": "en",
     "firstWords": "When the night has come",
-    "firstWordsUncertain": false
+    "firstWordsUncertain": false,
+    "act": "solo"
   },
   {
     "id": "s005",
@@ -57,7 +61,8 @@
     "genre": "Pop",
     "language": "en",
     "firstWords": "Wise men say only fools",
-    "firstWordsUncertain": false
+    "firstWordsUncertain": false,
+    "act": "solo"
   },
   {
     "id": "s006",
@@ -69,7 +74,8 @@
     "genre": "Schlager",
     "language": "de",
     "firstWords": "Junge komm bald wieder bald",
-    "firstWordsUncertain": true
+    "firstWordsUncertain": true,
+    "act": "solo"
   },
   {
     "id": "s007",
@@ -81,7 +87,8 @@
     "genre": "Rock",
     "language": "en",
     "firstWords": "There is a house in",
-    "firstWordsUncertain": false
+    "firstWordsUncertain": false,
+    "act": "band"
   },
   {
     "id": "s008",
@@ -93,7 +100,8 @@
     "genre": "Rock",
     "language": "en",
     "firstWords": "Girl you really got me",
-    "firstWordsUncertain": false
+    "firstWordsUncertain": false,
+    "act": "band"
   },
   {
     "id": "s009",
@@ -105,7 +113,8 @@
     "genre": "Pop",
     "language": "en",
     "firstWords": "Yesterday all my troubles seemed",
-    "firstWordsUncertain": false
+    "firstWordsUncertain": false,
+    "act": "band"
   },
   {
     "id": "s010",
@@ -117,7 +126,8 @@
     "genre": "Rock",
     "language": "en",
     "firstWords": "I can't get no satisfaction",
-    "firstWordsUncertain": false
+    "firstWordsUncertain": false,
+    "act": "band"
   },
   {
     "id": "s011",
@@ -130,6 +140,7 @@
     "language": "en",
     "firstWords": "Hello darkness my old friend",
     "firstWordsUncertain": false,
+    "act": "band",
     "note": "Erstaufnahme 1964 (Album), bekannte Single-Fassung 1965"
   },
   {
@@ -143,6 +154,7 @@
     "language": "en",
     "firstWords": "All the leaves are brown",
     "firstWordsUncertain": false,
+    "act": "band",
     "note": "Single Ende 1965, Charterfolg 1966"
   },
   {
@@ -155,7 +167,8 @@
     "genre": "Schlager",
     "language": "de",
     "firstWords": "Weine nicht wenn der Regen",
-    "firstWordsUncertain": true
+    "firstWordsUncertain": true,
+    "act": "solo"
   },
   {
     "id": "s014",
@@ -167,7 +180,8 @@
     "genre": "Pop",
     "language": "en",
     "firstWords": "You keep saying you've got",
-    "firstWordsUncertain": false
+    "firstWordsUncertain": false,
+    "act": "solo"
   },
   {
     "id": "s015",
@@ -179,7 +193,8 @@
     "genre": "Pop",
     "language": "en",
     "firstWords": "I thought love was only",
-    "firstWordsUncertain": false
+    "firstWordsUncertain": false,
+    "act": "band"
   },
   {
     "id": "s016",
@@ -191,7 +206,8 @@
     "genre": "Pop",
     "language": "en",
     "firstWords": "I I love the colorful",
-    "firstWordsUncertain": true
+    "firstWordsUncertain": true,
+    "act": "band"
   },
   {
     "id": "s017",
@@ -203,7 +219,8 @@
     "genre": "Schlager",
     "language": "de",
     "firstWords": "Ganz in Weiß mit einem",
-    "firstWordsUncertain": false
+    "firstWordsUncertain": false,
+    "act": "solo"
   },
   {
     "id": "s018",
@@ -215,7 +232,8 @@
     "genre": "Rock",
     "language": "en",
     "firstWords": "You know that it would",
-    "firstWordsUncertain": false
+    "firstWordsUncertain": false,
+    "act": "band"
   },
   {
     "id": "s019",
@@ -227,7 +245,8 @@
     "genre": "Soul, R&B & Disco",
     "language": "en",
     "firstWords": "What you want baby I",
-    "firstWordsUncertain": false
+    "firstWordsUncertain": false,
+    "act": "solo"
   },
   {
     "id": "s020",
@@ -239,7 +258,8 @@
     "genre": "Pop",
     "language": "en",
     "firstWords": "I see trees of green",
-    "firstWordsUncertain": false
+    "firstWordsUncertain": false,
+    "act": "solo"
   },
   {
     "id": "s021",
@@ -251,7 +271,8 @@
     "genre": "Rock",
     "language": "en",
     "firstWords": "We skipped the light fandango",
-    "firstWordsUncertain": false
+    "firstWordsUncertain": false,
+    "act": "band"
   },
   {
     "id": "s022",
@@ -263,7 +284,8 @@
     "genre": "Soul, R&B & Disco",
     "language": "en",
     "firstWords": "Sittin' in the mornin' sun",
-    "firstWordsUncertain": false
+    "firstWordsUncertain": false,
+    "act": "solo"
   },
   {
     "id": "s023",
@@ -275,7 +297,8 @@
     "genre": "Pop",
     "language": "en",
     "firstWords": "Hey Jude don't make it",
-    "firstWordsUncertain": false
+    "firstWordsUncertain": false,
+    "act": "band"
   },
   {
     "id": "s024",
@@ -287,7 +310,8 @@
     "genre": "Schlager",
     "language": "de",
     "firstWords": "Ich wollt dich längst schon",
-    "firstWordsUncertain": true
+    "firstWordsUncertain": true,
+    "act": "solo"
   },
   {
     "id": "s025",
@@ -299,7 +323,8 @@
     "genre": "Rock",
     "language": "en",
     "firstWords": "We're caught in a trap",
-    "firstWordsUncertain": false
+    "firstWordsUncertain": false,
+    "act": "solo"
   },
   {
     "id": "s026",
@@ -311,7 +336,8 @@
     "genre": "Rock",
     "language": "en",
     "firstWords": "I see the bad moon",
-    "firstWordsUncertain": false
+    "firstWordsUncertain": false,
+    "act": "band"
   },
   {
     "id": "s027",
@@ -323,7 +349,8 @@
     "genre": "Pop",
     "language": "en",
     "firstWords": "When you're weary feeling small",
-    "firstWordsUncertain": false
+    "firstWordsUncertain": false,
+    "act": "band"
   },
   {
     "id": "s028",
@@ -335,7 +362,8 @@
     "genre": "Pop",
     "language": "en",
     "firstWords": "When I find myself in",
-    "firstWordsUncertain": false
+    "firstWordsUncertain": false,
+    "act": "band"
   },
   {
     "id": "s029",
@@ -347,7 +375,8 @@
     "genre": "Pop",
     "language": "en",
     "firstWords": "It's a little bit funny",
-    "firstWordsUncertain": false
+    "firstWordsUncertain": false,
+    "act": "solo"
   },
   {
     "id": "s030",
@@ -359,7 +388,8 @@
     "genre": "Pop",
     "language": "en",
     "firstWords": "In the summertime when the",
-    "firstWordsUncertain": false
+    "firstWordsUncertain": false,
+    "act": "band"
   },
   {
     "id": "s031",
@@ -371,7 +401,8 @@
     "genre": "Schlager",
     "language": "de",
     "firstWords": "Du du bist alles was",
-    "firstWordsUncertain": true
+    "firstWordsUncertain": true,
+    "act": "solo"
   },
   {
     "id": "s032",
@@ -383,7 +414,8 @@
     "genre": "Rock",
     "language": "en",
     "firstWords": "There's a lady who's sure",
-    "firstWordsUncertain": false
+    "firstWordsUncertain": false,
+    "act": "band"
   },
   {
     "id": "s033",
@@ -395,7 +427,8 @@
     "genre": "Pop",
     "language": "en",
     "firstWords": "Imagine there's no heaven",
-    "firstWordsUncertain": false
+    "firstWordsUncertain": false,
+    "act": "solo"
   },
   {
     "id": "s034",
@@ -407,7 +440,8 @@
     "genre": "Pop",
     "language": "en",
     "firstWords": "My my at Waterloo Napoleon",
-    "firstWordsUncertain": false
+    "firstWordsUncertain": false,
+    "act": "band"
   },
   {
     "id": "s035",
@@ -419,7 +453,8 @@
     "genre": "Rock",
     "language": "en",
     "firstWords": "Big wheels keep on turning",
-    "firstWordsUncertain": false
+    "firstWordsUncertain": false,
+    "act": "band"
   },
   {
     "id": "s036",
@@ -431,7 +466,8 @@
     "genre": "Schlager",
     "language": "de",
     "firstWords": "Es war schon dunkel als",
-    "firstWordsUncertain": false
+    "firstWordsUncertain": false,
+    "act": "solo"
   },
   {
     "id": "s037",
@@ -443,7 +479,8 @@
     "genre": "Dance & Elektro",
     "language": "de",
     "firstWords": "Wir fahr'n fahr'n fahr'n auf",
-    "firstWordsUncertain": false
+    "firstWordsUncertain": false,
+    "act": "band"
   },
   {
     "id": "s038",
@@ -455,7 +492,8 @@
     "genre": "Deutschpop",
     "language": "de",
     "firstWords": "Wind Nord-Ost Startbahn null-drei",
-    "firstWordsUncertain": false
+    "firstWordsUncertain": false,
+    "act": "solo"
   },
   {
     "id": "s039",
@@ -467,7 +505,8 @@
     "genre": "Deutschpop",
     "language": "de",
     "firstWords": "Hoch stand der Sanddorn am",
-    "firstWordsUncertain": true
+    "firstWordsUncertain": true,
+    "act": "band"
   },
   {
     "id": "s040",
@@ -479,7 +518,8 @@
     "genre": "Rock",
     "language": "en",
     "firstWords": "Is this the real life",
-    "firstWordsUncertain": false
+    "firstWordsUncertain": false,
+    "act": "band"
   },
   {
     "id": "s041",
@@ -491,7 +531,8 @@
     "genre": "Pop",
     "language": "en",
     "firstWords": "I've been cheated by you",
-    "firstWordsUncertain": false
+    "firstWordsUncertain": false,
+    "act": "band"
   },
   {
     "id": "s042",
@@ -503,7 +544,8 @@
     "genre": "Schlager",
     "language": "de",
     "firstWords": "Er gehört zu mir wie",
-    "firstWordsUncertain": true
+    "firstWordsUncertain": true,
+    "act": "solo"
   },
   {
     "id": "s043",
@@ -515,7 +557,8 @@
     "genre": "Pop",
     "language": "en",
     "firstWords": "You can dance you can",
-    "firstWordsUncertain": false
+    "firstWordsUncertain": false,
+    "act": "band"
   },
   {
     "id": "s044",
@@ -528,6 +571,7 @@
     "language": "en",
     "firstWords": "On a dark desert highway",
     "firstWordsUncertain": false,
+    "act": "band",
     "note": "Album Dezember 1976, Single 1977"
   },
   {
@@ -540,7 +584,8 @@
     "genre": "Pop",
     "language": "en",
     "firstWords": "Sally called when she got",
-    "firstWordsUncertain": false
+    "firstWordsUncertain": false,
+    "act": "band"
   },
   {
     "id": "s046",
@@ -552,7 +597,8 @@
     "genre": "Soul, R&B & Disco",
     "language": "en",
     "firstWords": "She's crazy like a fool",
-    "firstWordsUncertain": false
+    "firstWordsUncertain": false,
+    "act": "band"
   },
   {
     "id": "s047",
@@ -564,7 +610,8 @@
     "genre": "Schlager",
     "language": "de",
     "firstWords": "Ein Bett im Kornfeld das",
-    "firstWordsUncertain": true
+    "firstWordsUncertain": true,
+    "act": "solo"
   },
   {
     "id": "s048",
@@ -576,7 +623,8 @@
     "genre": "Schlager",
     "language": "de",
     "firstWords": "Die kleine Kneipe in unserer",
-    "firstWordsUncertain": true
+    "firstWordsUncertain": true,
+    "act": "solo"
   },
   {
     "id": "s049",
@@ -588,7 +636,8 @@
     "genre": "Soul, R&B & Disco",
     "language": "en",
     "firstWords": "Well you can tell by",
-    "firstWordsUncertain": false
+    "firstWordsUncertain": false,
+    "act": "band"
   },
   {
     "id": "s050",
@@ -600,7 +649,8 @@
     "genre": "Soul, R&B & Disco",
     "language": "en",
     "firstWords": "I know your eyes in",
-    "firstWordsUncertain": false
+    "firstWordsUncertain": false,
+    "act": "band"
   },
   {
     "id": "s051",
@@ -612,7 +662,8 @@
     "genre": "Rock",
     "language": "en",
     "firstWords": "I I will be king",
-    "firstWordsUncertain": false
+    "firstWordsUncertain": false,
+    "act": "solo"
   },
   {
     "id": "s052",
@@ -624,7 +675,8 @@
     "genre": "Rock",
     "language": "en",
     "firstWords": "Now here you go again",
-    "firstWordsUncertain": false
+    "firstWordsUncertain": false,
+    "act": "band"
   },
   {
     "id": "s053",
@@ -636,7 +688,8 @@
     "genre": "Rock",
     "language": "en",
     "firstWords": "Buddy you're a boy make",
-    "firstWordsUncertain": false
+    "firstWordsUncertain": false,
+    "act": "band"
   },
   {
     "id": "s054",
@@ -648,7 +701,8 @@
     "genre": "Soul, R&B & Disco",
     "language": "en",
     "firstWords": "Music is a world within",
-    "firstWordsUncertain": false
+    "firstWordsUncertain": false,
+    "act": "solo"
   },
   {
     "id": "s055",
@@ -660,7 +714,8 @@
     "genre": "Rock",
     "language": "en",
     "firstWords": "Well here we are and",
-    "firstWordsUncertain": false
+    "firstWordsUncertain": false,
+    "act": "band"
   },
   {
     "id": "s056",
@@ -672,7 +727,8 @@
     "genre": "Soul, R&B & Disco",
     "language": "en",
     "firstWords": "At first I was afraid",
-    "firstWordsUncertain": false
+    "firstWordsUncertain": false,
+    "act": "solo"
   },
   {
     "id": "s057",
@@ -684,7 +740,8 @@
     "genre": "Soul, R&B & Disco",
     "language": "en",
     "firstWords": "By the rivers of Babylon",
-    "firstWordsUncertain": false
+    "firstWordsUncertain": false,
+    "act": "band"
   },
   {
     "id": "s058",
@@ -696,7 +753,8 @@
     "genre": "Soul, R&B & Disco",
     "language": "en",
     "firstWords": "Young man there's no need",
-    "firstWordsUncertain": false
+    "firstWordsUncertain": false,
+    "act": "band"
   },
   {
     "id": "s059",
@@ -708,7 +766,8 @@
     "genre": "Rock",
     "language": "en",
     "firstWords": "Roxanne you don't have to",
-    "firstWordsUncertain": false
+    "firstWordsUncertain": false,
+    "act": "band"
   },
   {
     "id": "s060",
@@ -720,7 +779,8 @@
     "genre": "Soul, R&B & Disco",
     "language": "en",
     "firstWords": "Do you remember the twenty-first",
-    "firstWordsUncertain": false
+    "firstWordsUncertain": false,
+    "act": "band"
   },
   {
     "id": "s061",
@@ -732,7 +792,8 @@
     "genre": "Rock",
     "language": "en",
     "firstWords": "She sits alone waiting for",
-    "firstWordsUncertain": false
+    "firstWordsUncertain": false,
+    "act": "solo"
   },
   {
     "id": "s062",
@@ -744,7 +805,8 @@
     "genre": "Rock",
     "language": "en",
     "firstWords": "We don't need no education",
-    "firstWordsUncertain": false
+    "firstWordsUncertain": false,
+    "act": "band"
   },
   {
     "id": "s063",
@@ -756,7 +818,8 @@
     "genre": "Rock",
     "language": "en",
     "firstWords": "Living easy living free",
-    "firstWordsUncertain": false
+    "firstWordsUncertain": false,
+    "act": "band"
   },
   {
     "id": "s064",
@@ -769,6 +832,7 @@
     "language": "en",
     "firstWords": "Tonight I'm gonna have myself",
     "firstWordsUncertain": false,
+    "act": "band",
     "note": "Album 1978, Single Januar 1979"
   },
   {
@@ -781,7 +845,8 @@
     "genre": "Hip-Hop",
     "language": "en",
     "firstWords": "I said a hip hop",
-    "firstWordsUncertain": false
+    "firstWordsUncertain": false,
+    "act": "band"
   },
   {
     "id": "s066",
@@ -793,7 +858,8 @@
     "genre": "Rock",
     "language": "en",
     "firstWords": "Steve walks warily down the",
-    "firstWordsUncertain": false
+    "firstWordsUncertain": false,
+    "act": "band"
   },
   {
     "id": "s067",
@@ -805,7 +871,8 @@
     "genre": "Soul, R&B & Disco",
     "language": "en",
     "firstWords": "Yahoo this is your celebration",
-    "firstWordsUncertain": true
+    "firstWordsUncertain": true,
+    "act": "band"
   },
   {
     "id": "s068",
@@ -817,7 +884,8 @@
     "genre": "Rock",
     "language": "en",
     "firstWords": "Pressure pushing down on me",
-    "firstWordsUncertain": false
+    "firstWordsUncertain": false,
+    "act": "duett"
   },
   {
     "id": "s069",
@@ -829,7 +897,8 @@
     "genre": "Rock",
     "language": "en",
     "firstWords": "I can feel it coming",
-    "firstWordsUncertain": false
+    "firstWordsUncertain": false,
+    "act": "solo"
   },
   {
     "id": "s070",
@@ -841,7 +910,8 @@
     "genre": "Pop",
     "language": "en",
     "firstWords": "Looking out a dirty old",
-    "firstWordsUncertain": false
+    "firstWordsUncertain": false,
+    "act": "solo"
   },
   {
     "id": "s071",
@@ -854,6 +924,7 @@
     "language": "en",
     "firstWords": "Travelling in a fried-out Kombi",
     "firstWordsUncertain": false,
+    "act": "band",
     "note": "In Australien 1981, international Hit 1982/83"
   },
   {
@@ -866,7 +937,8 @@
     "genre": "Deutschpop",
     "language": "de",
     "firstWords": "In München steht ein Hofbräuhaus",
-    "firstWordsUncertain": false
+    "firstWordsUncertain": false,
+    "act": "band"
   },
   {
     "id": "s073",
@@ -878,7 +950,8 @@
     "genre": "Rock",
     "language": "en",
     "firstWords": "I hear the drums echoing",
-    "firstWordsUncertain": false
+    "firstWordsUncertain": false,
+    "act": "band"
   },
   {
     "id": "s074",
@@ -890,7 +963,8 @@
     "genre": "Rock",
     "language": "en",
     "firstWords": "Risin' up back on the",
-    "firstWordsUncertain": false
+    "firstWordsUncertain": false,
+    "act": "band"
   },
   {
     "id": "s075",
@@ -902,7 +976,8 @@
     "genre": "Deutschpop",
     "language": "de",
     "firstWords": "Da da da ich lieb",
-    "firstWordsUncertain": true
+    "firstWordsUncertain": true,
+    "act": "band"
   },
   {
     "id": "s076",
@@ -914,7 +989,8 @@
     "genre": "Deutschpop",
     "language": "de",
     "firstWords": "Mein Maserati fährt zweihundertzehn",
-    "firstWordsUncertain": true
+    "firstWordsUncertain": true,
+    "act": "solo"
   },
   {
     "id": "s077",
@@ -926,7 +1002,8 @@
     "genre": "Schlager",
     "language": "de",
     "firstWords": "Wie eine Blume am Winterbeginn",
-    "firstWordsUncertain": false
+    "firstWordsUncertain": false,
+    "act": "solo"
   },
   {
     "id": "s078",
@@ -939,6 +1016,7 @@
     "language": "en",
     "firstWords": "She was more like a",
     "firstWordsUncertain": false,
+    "act": "solo",
     "note": "Album Thriller Ende 1982, Single Januar 1983"
   },
   {
@@ -951,7 +1029,8 @@
     "genre": "Rock",
     "language": "en",
     "firstWords": "They told him don't you",
-    "firstWordsUncertain": false
+    "firstWordsUncertain": false,
+    "act": "solo"
   },
   {
     "id": "s080",
@@ -963,7 +1042,8 @@
     "genre": "Dance & Elektro",
     "language": "en",
     "firstWords": "Sweet dreams are made of",
-    "firstWordsUncertain": false
+    "firstWordsUncertain": false,
+    "act": "band"
   },
   {
     "id": "s081",
@@ -975,7 +1055,8 @@
     "genre": "Pop",
     "language": "en",
     "firstWords": "I come home in the",
-    "firstWordsUncertain": false
+    "firstWordsUncertain": false,
+    "act": "solo"
   },
   {
     "id": "s082",
@@ -987,7 +1068,8 @@
     "genre": "Deutschpop",
     "language": "de",
     "firstWords": "Hast du etwas Zeit für",
-    "firstWordsUncertain": false
+    "firstWordsUncertain": false,
+    "act": "solo"
   },
   {
     "id": "s083",
@@ -999,7 +1081,8 @@
     "genre": "Deutschpop",
     "language": "de",
     "firstWords": "Entschuldigen Sie ist das der",
-    "firstWordsUncertain": false
+    "firstWordsUncertain": false,
+    "act": "solo"
   },
   {
     "id": "s084",
@@ -1011,7 +1094,8 @@
     "genre": "Pop",
     "language": "en",
     "firstWords": "Last Christmas I gave you",
-    "firstWordsUncertain": false
+    "firstWordsUncertain": false,
+    "act": "band"
   },
   {
     "id": "s085",
@@ -1023,7 +1107,8 @@
     "genre": "Pop",
     "language": "en",
     "firstWords": "I feel so unsure as",
-    "firstWordsUncertain": false
+    "firstWordsUncertain": false,
+    "act": "solo"
   },
   {
     "id": "s086",
@@ -1035,7 +1120,8 @@
     "genre": "Pop",
     "language": "en",
     "firstWords": "I never meant to cause",
-    "firstWordsUncertain": false
+    "firstWordsUncertain": false,
+    "act": "solo"
   },
   {
     "id": "s087",
@@ -1047,7 +1133,8 @@
     "genre": "Rock",
     "language": "en",
     "firstWords": "Born down in a dead",
-    "firstWordsUncertain": false
+    "firstWordsUncertain": false,
+    "act": "solo"
   },
   {
     "id": "s088",
@@ -1060,6 +1147,7 @@
     "language": "en",
     "firstWords": "Deep in my heart there's",
     "firstWordsUncertain": false,
+    "act": "band",
     "note": "Erschienen Oktober 1984, Hit 1985"
   },
   {
@@ -1072,7 +1160,8 @@
     "genre": "Deutschpop",
     "language": "de",
     "firstWords": "Männer nehmen in den Arm",
-    "firstWordsUncertain": false
+    "firstWordsUncertain": false,
+    "act": "solo"
   },
   {
     "id": "s090",
@@ -1084,7 +1173,8 @@
     "genre": "Deutschpop",
     "language": "de",
     "firstWords": "Tief im Westen wo die",
-    "firstWordsUncertain": false
+    "firstWordsUncertain": false,
+    "act": "solo"
   },
   {
     "id": "s091",
@@ -1096,7 +1186,8 @@
     "genre": "Deutschpop",
     "language": "de",
     "firstWords": "Im Sturz durch Raum und",
-    "firstWordsUncertain": false
+    "firstWordsUncertain": false,
+    "act": "solo"
   },
   {
     "id": "s092",
@@ -1109,6 +1200,7 @@
     "language": "en",
     "firstWords": "We're talking away I don't",
     "firstWordsUncertain": false,
+    "act": "band",
     "note": "Erste Fassung 1984 (Flop), Hit-Fassung 1985"
   },
   {
@@ -1121,7 +1213,8 @@
     "genre": "Rock",
     "language": "en",
     "firstWords": "Here comes Johnny singing oldies",
-    "firstWordsUncertain": false
+    "firstWordsUncertain": false,
+    "act": "band"
   },
   {
     "id": "s094",
@@ -1133,7 +1226,8 @@
     "genre": "Pop",
     "language": "en",
     "firstWords": "It doesn't hurt me do",
-    "firstWordsUncertain": false
+    "firstWordsUncertain": false,
+    "act": "solo"
   },
   {
     "id": "s095",
@@ -1145,7 +1239,8 @@
     "genre": "Deutschpop",
     "language": "de",
     "firstWords": "Er war ein Punker und",
-    "firstWordsUncertain": false
+    "firstWordsUncertain": false,
+    "act": "solo"
   },
   {
     "id": "s096",
@@ -1157,7 +1252,8 @@
     "genre": "Rock",
     "language": "en",
     "firstWords": "Tommy used to work on",
-    "firstWordsUncertain": false
+    "firstWordsUncertain": false,
+    "act": "band"
   },
   {
     "id": "s097",
@@ -1169,7 +1265,8 @@
     "genre": "Rock",
     "language": "en",
     "firstWords": "We're leaving together but still",
-    "firstWordsUncertain": false
+    "firstWordsUncertain": false,
+    "act": "band"
   },
   {
     "id": "s098",
@@ -1181,7 +1278,8 @@
     "genre": "Pop",
     "language": "en",
     "firstWords": "Clock strikes upon the hour",
-    "firstWordsUncertain": false
+    "firstWordsUncertain": false,
+    "act": "solo"
   },
   {
     "id": "s099",
@@ -1193,7 +1291,8 @@
     "genre": "Pop",
     "language": "en",
     "firstWords": "We're no strangers to love",
-    "firstWordsUncertain": false
+    "firstWordsUncertain": false,
+    "act": "solo"
   },
   {
     "id": "s100",
@@ -1206,6 +1305,7 @@
     "language": "en",
     "firstWords": "She's got a smile that",
     "firstWordsUncertain": false,
+    "act": "band",
     "note": "Album 1987, Single 1988"
   },
   {
@@ -1218,7 +1318,8 @@
     "genre": "Rock",
     "language": "en",
     "firstWords": "See the stone set in",
-    "firstWordsUncertain": false
+    "firstWordsUncertain": false,
+    "act": "band"
   },
   {
     "id": "s102",
@@ -1230,7 +1331,8 @@
     "genre": "Pop",
     "language": "en",
     "firstWords": "Here's a little song I",
-    "firstWordsUncertain": false
+    "firstWordsUncertain": false,
+    "act": "solo"
   },
   {
     "id": "s103",
@@ -1242,7 +1344,8 @@
     "genre": "Rock",
     "language": "de",
     "firstWords": "Jeden Tag sitz' ich am",
-    "firstWordsUncertain": false
+    "firstWordsUncertain": false,
+    "act": "band"
   },
   {
     "id": "s104",
@@ -1254,7 +1357,8 @@
     "genre": "Pop",
     "language": "en",
     "firstWords": "Life is a mystery everyone",
-    "firstWordsUncertain": false
+    "firstWordsUncertain": false,
+    "act": "solo"
   },
   {
     "id": "s105",
@@ -1266,7 +1370,8 @@
     "genre": "Rock",
     "language": "en",
     "firstWords": "I call you when I",
-    "firstWordsUncertain": false
+    "firstWordsUncertain": false,
+    "act": "solo"
   },
   {
     "id": "s106",
@@ -1279,6 +1384,7 @@
     "language": "en",
     "firstWords": "Lay a whisper on my",
     "firstWordsUncertain": false,
+    "act": "band",
     "note": "Erste Fassung 1987 als Weihnachtslied, Hit 1990 (Pretty Woman)"
   },
   {
@@ -1291,7 +1397,8 @@
     "genre": "Pop",
     "language": "en",
     "firstWords": "It's been seven hours and",
-    "firstWordsUncertain": false
+    "firstWordsUncertain": false,
+    "act": "solo"
   },
   {
     "id": "s108",
@@ -1303,7 +1410,8 @@
     "genre": "Schlager",
     "language": "de",
     "firstWords": "Verdammt ich lieb' dich ich",
-    "firstWordsUncertain": true
+    "firstWordsUncertain": true,
+    "act": "solo"
   },
   {
     "id": "s109",
@@ -1315,7 +1423,8 @@
     "genre": "Rock",
     "language": "en",
     "firstWords": "Load up on guns bring",
-    "firstWordsUncertain": false
+    "firstWordsUncertain": false,
+    "act": "band"
   },
   {
     "id": "s110",
@@ -1327,7 +1436,8 @@
     "genre": "Rock",
     "language": "en",
     "firstWords": "Oh life it's bigger it's",
-    "firstWordsUncertain": false
+    "firstWordsUncertain": false,
+    "act": "band"
   },
   {
     "id": "s111",
@@ -1339,7 +1449,8 @@
     "genre": "Pop",
     "language": "en",
     "firstWords": "Look into my eyes you",
-    "firstWordsUncertain": false
+    "firstWordsUncertain": false,
+    "act": "solo"
   },
   {
     "id": "s112",
@@ -1352,6 +1463,7 @@
     "language": "en",
     "firstWords": "So close no matter how",
     "firstWordsUncertain": false,
+    "act": "band",
     "note": "Album 1991, Single 1992"
   },
   {
@@ -1364,7 +1476,8 @@
     "genre": "Pop",
     "language": "en",
     "firstWords": "If I should stay I",
-    "firstWordsUncertain": false
+    "firstWordsUncertain": false,
+    "act": "solo"
   },
   {
     "id": "s114",
@@ -1376,7 +1489,8 @@
     "genre": "Pop",
     "language": "en",
     "firstWords": "All that she wants is",
-    "firstWordsUncertain": false
+    "firstWordsUncertain": false,
+    "act": "band"
   },
   {
     "id": "s115",
@@ -1388,7 +1502,8 @@
     "genre": "Dance & Elektro",
     "language": "en",
     "firstWords": "Rhythm is a dancer it's",
-    "firstWordsUncertain": true
+    "firstWordsUncertain": true,
+    "act": "band"
   },
   {
     "id": "s116",
@@ -1400,7 +1515,8 @@
     "genre": "Hip-Hop",
     "language": "de",
     "firstWords": "Ich war bei 'ner Freundin",
-    "firstWordsUncertain": true
+    "firstWordsUncertain": true,
+    "act": "band"
   },
   {
     "id": "s117",
@@ -1412,7 +1528,8 @@
     "genre": "Dance & Elektro",
     "language": "en",
     "firstWords": "What is love baby don't",
-    "firstWordsUncertain": false
+    "firstWordsUncertain": false,
+    "act": "solo"
   },
   {
     "id": "s118",
@@ -1424,7 +1541,8 @@
     "genre": "Rock",
     "language": "de",
     "firstWords": "Du bist wirklich saudumm darum",
-    "firstWordsUncertain": false
+    "firstWordsUncertain": false,
+    "act": "band"
   },
   {
     "id": "s119",
@@ -1436,7 +1554,8 @@
     "genre": "Pop",
     "language": "en",
     "firstWords": "I don't want a lot",
-    "firstWordsUncertain": false
+    "firstWordsUncertain": false,
+    "act": "solo"
   },
   {
     "id": "s120",
@@ -1448,7 +1567,8 @@
     "genre": "Rock",
     "language": "en",
     "firstWords": "Today is gonna be the",
-    "firstWordsUncertain": false
+    "firstWordsUncertain": false,
+    "act": "band"
   },
   {
     "id": "s121",
@@ -1460,7 +1580,8 @@
     "genre": "Hip-Hop",
     "language": "en",
     "firstWords": "As I walk through the",
-    "firstWordsUncertain": false
+    "firstWordsUncertain": false,
+    "act": "solo"
   },
   {
     "id": "s122",
@@ -1473,6 +1594,7 @@
     "language": "en",
     "firstWords": "You and me we used",
     "firstWordsUncertain": false,
+    "act": "band",
     "note": "Album 1995, Single 1996"
   },
   {
@@ -1486,6 +1608,7 @@
     "language": "en",
     "firstWords": "An old man turned ninety-eight",
     "firstWordsUncertain": false,
+    "act": "solo",
     "note": "Album 1995, Single 1996"
   },
   {
@@ -1498,7 +1621,8 @@
     "genre": "Pop",
     "language": "en",
     "firstWords": "Yo I'll tell you what",
-    "firstWordsUncertain": false
+    "firstWordsUncertain": false,
+    "act": "band"
   },
   {
     "id": "s125",
@@ -1510,7 +1634,8 @@
     "genre": "Soul, R&B & Disco",
     "language": "en",
     "firstWords": "Strumming my pain with his",
-    "firstWordsUncertain": true
+    "firstWordsUncertain": true,
+    "act": "band"
   },
   {
     "id": "s126",
@@ -1522,7 +1647,8 @@
     "genre": "Pop",
     "language": "en",
     "firstWords": "Every night in my dreams",
-    "firstWordsUncertain": false
+    "firstWordsUncertain": false,
+    "act": "solo"
   },
   {
     "id": "s127",
@@ -1534,7 +1660,8 @@
     "genre": "Pop",
     "language": "en",
     "firstWords": "I sit and wait does",
-    "firstWordsUncertain": false
+    "firstWordsUncertain": false,
+    "act": "solo"
   },
   {
     "id": "s128",
@@ -1546,7 +1673,8 @@
     "genre": "Rock",
     "language": "en",
     "firstWords": "Go on and close the",
-    "firstWordsUncertain": false
+    "firstWordsUncertain": false,
+    "act": "solo"
   },
   {
     "id": "s129",
@@ -1558,7 +1686,8 @@
     "genre": "Rock",
     "language": "de",
     "firstWords": "Du du hast du hast",
-    "firstWordsUncertain": false
+    "firstWordsUncertain": false,
+    "act": "band"
   },
   {
     "id": "s130",
@@ -1570,7 +1699,8 @@
     "genre": "Pop",
     "language": "en",
     "firstWords": "Oh baby baby oh baby",
-    "firstWordsUncertain": true
+    "firstWordsUncertain": true,
+    "act": "solo"
   },
   {
     "id": "s131",
@@ -1582,7 +1712,8 @@
     "genre": "Pop",
     "language": "en",
     "firstWords": "No matter how hard I",
-    "firstWordsUncertain": true
+    "firstWordsUncertain": true,
+    "act": "solo"
   },
   {
     "id": "s132",
@@ -1595,6 +1726,7 @@
     "language": "en",
     "firstWords": "Yo listen up here's a",
     "firstWordsUncertain": false,
+    "act": "band",
     "note": "Erschienen Ende 1998, Hit 1999"
   },
   {
@@ -1607,7 +1739,8 @@
     "genre": "Pop",
     "language": "en",
     "firstWords": "You are my fire the",
-    "firstWordsUncertain": true
+    "firstWordsUncertain": true,
+    "act": "band"
   },
   {
     "id": "s134",
@@ -1619,7 +1752,8 @@
     "genre": "Pop",
     "language": "en",
     "firstWords": "Ladies and gentlemen this is",
-    "firstWordsUncertain": false
+    "firstWordsUncertain": false,
+    "act": "solo"
   },
   {
     "id": "s135",
@@ -1631,7 +1765,8 @@
     "genre": "Pop",
     "language": "en",
     "firstWords": "She's into superstitions black cats",
-    "firstWordsUncertain": false
+    "firstWordsUncertain": false,
+    "act": "solo"
   },
   {
     "id": "s136",
@@ -1644,6 +1779,7 @@
     "language": "en",
     "firstWords": "Psychic spies from China try",
     "firstWordsUncertain": false,
+    "act": "band",
     "note": "Album 1999, Single 2000"
   },
   {
@@ -1657,6 +1793,7 @@
     "language": "other",
     "firstWords": "",
     "firstWordsUncertain": false,
+    "act": "solo",
     "note": "Instrumental – keine Wörter"
   },
   {
@@ -1670,6 +1807,7 @@
     "language": "en",
     "firstWords": "It starts with one thing",
     "firstWordsUncertain": false,
+    "act": "band",
     "note": "Album Ende 2000, Single 2001"
   },
   {
@@ -1682,7 +1820,8 @@
     "genre": "Pop",
     "language": "en",
     "firstWords": "La la la la la",
-    "firstWordsUncertain": true
+    "firstWordsUncertain": true,
+    "act": "solo"
   },
   {
     "id": "s140",
@@ -1694,7 +1833,8 @@
     "genre": "Hip-Hop",
     "language": "de",
     "firstWords": "Dickes B oben an der",
-    "firstWordsUncertain": false
+    "firstWordsUncertain": false,
+    "act": "band"
   },
   {
     "id": "s141",
@@ -1706,7 +1846,8 @@
     "genre": "Schlager",
     "language": "de",
     "firstWords": "Du hast mich tausendmal belogen",
-    "firstWordsUncertain": true
+    "firstWordsUncertain": true,
+    "act": "solo"
   },
   {
     "id": "s142",
@@ -1718,7 +1859,8 @@
     "genre": "Hip-Hop",
     "language": "en",
     "firstWords": "Look if you had one",
-    "firstWordsUncertain": false
+    "firstWordsUncertain": false,
+    "act": "solo"
   },
   {
     "id": "s143",
@@ -1730,7 +1872,8 @@
     "genre": "Pop",
     "language": "en",
     "firstWords": "He was a boy she",
-    "firstWordsUncertain": false
+    "firstWordsUncertain": false,
+    "act": "solo"
   },
   {
     "id": "s144",
@@ -1742,7 +1885,8 @@
     "genre": "Deutschpop",
     "language": "de",
     "firstWords": "Momentan ist richtig momentan ist",
-    "firstWordsUncertain": false
+    "firstWordsUncertain": false,
+    "act": "solo"
   },
   {
     "id": "s145",
@@ -1754,7 +1898,8 @@
     "genre": "Hip-Hop",
     "language": "en",
     "firstWords": "My baby don't mess around",
-    "firstWordsUncertain": true
+    "firstWordsUncertain": true,
+    "act": "band"
   },
   {
     "id": "s146",
@@ -1767,6 +1912,7 @@
     "language": "en",
     "firstWords": "Coming out of my cage",
     "firstWordsUncertain": false,
+    "act": "band",
     "note": "UK-Single 2003, Album und Hit 2004"
   },
   {
@@ -1780,6 +1926,7 @@
     "language": "en",
     "firstWords": "My life is brilliant my",
     "firstWordsUncertain": false,
+    "act": "solo",
     "note": "Album 2004, Single 2005"
   },
   {
@@ -1792,7 +1939,8 @@
     "genre": "Pop",
     "language": "en",
     "firstWords": "Where is the moment we",
-    "firstWordsUncertain": false
+    "firstWordsUncertain": false,
+    "act": "solo"
   },
   {
     "id": "s149",
@@ -1804,7 +1952,8 @@
     "genre": "Rock",
     "language": "de",
     "firstWords": "Das Fenster öffnet sich nicht",
-    "firstWordsUncertain": false
+    "firstWordsUncertain": false,
+    "act": "band"
   },
   {
     "id": "s150",
@@ -1816,7 +1965,8 @@
     "genre": "Soul, R&B & Disco",
     "language": "en",
     "firstWords": "They tried to make me",
-    "firstWordsUncertain": false
+    "firstWordsUncertain": false,
+    "act": "solo"
   },
   {
     "id": "s151",
@@ -1828,7 +1978,8 @@
     "genre": "Soul, R&B & Disco",
     "language": "en",
     "firstWords": "I remember when I remember",
-    "firstWordsUncertain": false
+    "firstWordsUncertain": false,
+    "act": "band"
   },
   {
     "id": "s152",
@@ -1840,7 +1991,8 @@
     "genre": "Rock",
     "language": "en",
     "firstWords": "We'll do it all everything",
-    "firstWordsUncertain": false
+    "firstWordsUncertain": false,
+    "act": "band"
   },
   {
     "id": "s153",
@@ -1852,7 +2004,8 @@
     "genre": "Deutschpop",
     "language": "de",
     "firstWords": "Ich habe einen Schatz gefunden",
-    "firstWordsUncertain": false
+    "firstWordsUncertain": false,
+    "act": "band"
   },
   {
     "id": "s154",
@@ -1864,7 +2017,8 @@
     "genre": "Pop",
     "language": "en",
     "firstWords": "Closed off from love I",
-    "firstWordsUncertain": false
+    "firstWordsUncertain": false,
+    "act": "solo"
   },
   {
     "id": "s155",
@@ -1876,7 +2030,8 @@
     "genre": "Deutschpop",
     "language": "de",
     "firstWords": "Bist du manchmal auch verbittert",
-    "firstWordsUncertain": false
+    "firstWordsUncertain": false,
+    "act": "band"
   },
   {
     "id": "s156",
@@ -1888,7 +2043,8 @@
     "genre": "Rock",
     "language": "en",
     "firstWords": "I used to rule the",
-    "firstWordsUncertain": false
+    "firstWordsUncertain": false,
+    "act": "band"
   },
   {
     "id": "s157",
@@ -1900,7 +2056,8 @@
     "genre": "Pop",
     "language": "en",
     "firstWords": "I wanna hold 'em like",
-    "firstWordsUncertain": true
+    "firstWordsUncertain": true,
+    "act": "solo"
   },
   {
     "id": "s158",
@@ -1912,7 +2069,8 @@
     "genre": "Rock",
     "language": "en",
     "firstWords": "Lay where you're laying don't",
-    "firstWordsUncertain": false
+    "firstWordsUncertain": false,
+    "act": "band"
   },
   {
     "id": "s159",
@@ -1924,7 +2082,8 @@
     "genre": "Soul, R&B & Disco",
     "language": "en",
     "firstWords": "I love you but I",
-    "firstWordsUncertain": true
+    "firstWordsUncertain": true,
+    "act": "solo"
   },
   {
     "id": "s160",
@@ -1936,7 +2095,8 @@
     "genre": "Hip-Hop",
     "language": "de",
     "firstWords": "Hier bin ich geboren und",
-    "firstWordsUncertain": false
+    "firstWordsUncertain": false,
+    "act": "solo"
   },
   {
     "id": "s161",
@@ -1948,7 +2108,8 @@
     "genre": "Soul, R&B & Disco",
     "language": "en",
     "firstWords": "Remember those walls I built",
-    "firstWordsUncertain": false
+    "firstWordsUncertain": false,
+    "act": "solo"
   },
   {
     "id": "s162",
@@ -1960,7 +2121,8 @@
     "genre": "Dance & Elektro",
     "language": "en",
     "firstWords": "I gotta feeling that tonight's",
-    "firstWordsUncertain": false
+    "firstWordsUncertain": false,
+    "act": "band"
   },
   {
     "id": "s163",
@@ -1972,7 +2134,8 @@
     "genre": "Pop",
     "language": "en",
     "firstWords": "Wake up in the morning",
-    "firstWordsUncertain": false
+    "firstWordsUncertain": false,
+    "act": "solo"
   },
   {
     "id": "s164",
@@ -1984,7 +2147,8 @@
     "genre": "Soul, R&B & Disco",
     "language": "en",
     "firstWords": "There's a fire starting in",
-    "firstWordsUncertain": false
+    "firstWordsUncertain": false,
+    "act": "solo"
   },
   {
     "id": "s165",
@@ -1996,7 +2160,8 @@
     "genre": "Pop",
     "language": "en",
     "firstWords": "Oh her eyes her eyes",
-    "firstWordsUncertain": false
+    "firstWordsUncertain": false,
+    "act": "solo"
   },
   {
     "id": "s166",
@@ -2008,7 +2173,8 @@
     "genre": "Pop",
     "language": "en",
     "firstWords": "Do you ever feel like",
-    "firstWordsUncertain": false
+    "firstWordsUncertain": false,
+    "act": "solo"
   },
   {
     "id": "s167",
@@ -2020,7 +2186,8 @@
     "genre": "Pop",
     "language": "en",
     "firstWords": "You're a good soldier choosing",
-    "firstWordsUncertain": false
+    "firstWordsUncertain": false,
+    "act": "solo"
   },
   {
     "id": "s168",
@@ -2032,7 +2199,8 @@
     "genre": "Pop",
     "language": "en",
     "firstWords": "I went everywhere for you",
-    "firstWordsUncertain": false
+    "firstWordsUncertain": false,
+    "act": "solo"
   },
   {
     "id": "s169",
@@ -2044,7 +2212,8 @@
     "genre": "Rock",
     "language": "de",
     "firstWords": "Es fällt mir schwer ohne",
-    "firstWordsUncertain": false
+    "firstWordsUncertain": false,
+    "act": "band"
   },
   {
     "id": "s170",
@@ -2056,7 +2225,8 @@
     "genre": "Pop",
     "language": "en",
     "firstWords": "I heard that you're settled",
-    "firstWordsUncertain": false
+    "firstWordsUncertain": false,
+    "act": "solo"
   },
   {
     "id": "s171",
@@ -2068,7 +2238,8 @@
     "genre": "Pop",
     "language": "en",
     "firstWords": "Now and then I think",
-    "firstWordsUncertain": false
+    "firstWordsUncertain": false,
+    "act": "solo"
   },
   {
     "id": "s172",
@@ -2080,7 +2251,8 @@
     "genre": "Dance & Elektro",
     "language": "en",
     "firstWords": "Yellow diamonds in the light",
-    "firstWordsUncertain": false
+    "firstWordsUncertain": false,
+    "act": "solo"
   },
   {
     "id": "s173",
@@ -2092,7 +2264,8 @@
     "genre": "Dance & Elektro",
     "language": "en",
     "firstWords": "You shout it out but",
-    "firstWordsUncertain": false
+    "firstWordsUncertain": false,
+    "act": "solo"
   },
   {
     "id": "s174",
@@ -2104,7 +2277,8 @@
     "genre": "Deutschpop",
     "language": "de",
     "firstWords": "Ich wär so gern dabei",
-    "firstWordsUncertain": false
+    "firstWordsUncertain": false,
+    "act": "solo"
   },
   {
     "id": "s175",
@@ -2117,6 +2291,7 @@
     "language": "other",
     "firstWords": "",
     "firstWordsUncertain": false,
+    "act": "solo",
     "note": "Koreanischer Text – keine Wörter-Kategorie"
   },
   {
@@ -2129,7 +2304,8 @@
     "genre": "Rock",
     "language": "en",
     "firstWords": "I'm waking up to ash",
-    "firstWordsUncertain": false
+    "firstWordsUncertain": false,
+    "act": "band"
   },
   {
     "id": "s177",
@@ -2141,7 +2317,8 @@
     "genre": "Rock",
     "language": "de",
     "firstWords": "Ich wart' seit Wochen auf",
-    "firstWordsUncertain": false
+    "firstWordsUncertain": false,
+    "act": "band"
   },
   {
     "id": "s178",
@@ -2153,7 +2330,8 @@
     "genre": "Pop",
     "language": "en",
     "firstWords": "It might seem crazy what",
-    "firstWordsUncertain": false
+    "firstWordsUncertain": false,
+    "act": "solo"
   },
   {
     "id": "s179",
@@ -2165,7 +2343,8 @@
     "genre": "Dance & Elektro",
     "language": "en",
     "firstWords": "Like the legend of the",
-    "firstWordsUncertain": false
+    "firstWordsUncertain": false,
+    "act": "band"
   },
   {
     "id": "s180",
@@ -2177,7 +2356,8 @@
     "genre": "Dance & Elektro",
     "language": "en",
     "firstWords": "Feeling my way through the",
-    "firstWordsUncertain": false
+    "firstWordsUncertain": false,
+    "act": "solo"
   },
   {
     "id": "s181",
@@ -2189,7 +2369,8 @@
     "genre": "Pop",
     "language": "en",
     "firstWords": "I've never seen a diamond",
-    "firstWordsUncertain": false
+    "firstWordsUncertain": false,
+    "act": "solo"
   },
   {
     "id": "s182",
@@ -2201,7 +2382,8 @@
     "genre": "Rock",
     "language": "en",
     "firstWords": "My lover's got humour she's",
-    "firstWordsUncertain": false
+    "firstWordsUncertain": false,
+    "act": "solo"
   },
   {
     "id": "s183",
@@ -2213,7 +2395,8 @@
     "genre": "Schlager",
     "language": "de",
     "firstWords": "Wir zieh'n durch die Straßen",
-    "firstWordsUncertain": false
+    "firstWordsUncertain": false,
+    "act": "solo"
   },
   {
     "id": "s184",
@@ -2225,7 +2408,8 @@
     "genre": "Pop",
     "language": "en",
     "firstWords": "I stay out too late",
-    "firstWordsUncertain": false
+    "firstWordsUncertain": false,
+    "act": "solo"
   },
   {
     "id": "s185",
@@ -2237,7 +2421,8 @@
     "genre": "Soul, R&B & Disco",
     "language": "en",
     "firstWords": "This hit that ice cold",
-    "firstWordsUncertain": false
+    "firstWordsUncertain": false,
+    "act": "solo"
   },
   {
     "id": "s186",
@@ -2249,7 +2434,8 @@
     "genre": "Pop",
     "language": "en",
     "firstWords": "When your legs don't work",
-    "firstWordsUncertain": false
+    "firstWordsUncertain": false,
+    "act": "solo"
   },
   {
     "id": "s187",
@@ -2261,7 +2447,8 @@
     "genre": "Dance & Elektro",
     "language": "en",
     "firstWords": "When I met you in",
-    "firstWordsUncertain": false
+    "firstWordsUncertain": false,
+    "act": "solo"
   },
   {
     "id": "s188",
@@ -2273,7 +2460,8 @@
     "genre": "Dance & Elektro",
     "language": "en",
     "firstWords": "Yeah you never said a",
-    "firstWordsUncertain": true
+    "firstWordsUncertain": true,
+    "act": "band"
   },
   {
     "id": "s189",
@@ -2285,7 +2473,8 @@
     "genre": "Deutschpop",
     "language": "de",
     "firstWords": "Wer friert uns diesen Moment",
-    "firstWordsUncertain": false
+    "firstWordsUncertain": false,
+    "act": "solo"
   },
   {
     "id": "s190",
@@ -2297,7 +2486,8 @@
     "genre": "Pop",
     "language": "en",
     "firstWords": "Hello it's me I was",
-    "firstWordsUncertain": false
+    "firstWordsUncertain": false,
+    "act": "solo"
   },
   {
     "id": "s191",
@@ -2309,7 +2499,8 @@
     "genre": "Pop",
     "language": "en",
     "firstWords": "Once I was seven years",
-    "firstWordsUncertain": false
+    "firstWordsUncertain": false,
+    "act": "band"
   },
   {
     "id": "s192",
@@ -2321,7 +2512,8 @@
     "genre": "Hip-Hop",
     "language": "de",
     "firstWords": "Hallo Lieblingsmensch ein Riesenkompliment",
-    "firstWordsUncertain": true
+    "firstWordsUncertain": true,
+    "act": "solo"
   },
   {
     "id": "s193",
@@ -2333,7 +2525,8 @@
     "genre": "Pop",
     "language": "en",
     "firstWords": "The club isn't the best",
-    "firstWordsUncertain": false
+    "firstWordsUncertain": false,
+    "act": "solo"
   },
   {
     "id": "s194",
@@ -2345,7 +2538,8 @@
     "genre": "Pop",
     "language": "other",
     "firstWords": "Sí sabes que ya llevo",
-    "firstWordsUncertain": true
+    "firstWordsUncertain": true,
+    "act": "solo"
   },
   {
     "id": "s195",
@@ -2357,7 +2551,8 @@
     "genre": "Pop",
     "language": "en",
     "firstWords": "Tell me somethin' girl are",
-    "firstWordsUncertain": false
+    "firstWordsUncertain": false,
+    "act": "duett"
   },
   {
     "id": "s196",
@@ -2370,6 +2565,7 @@
     "language": "en",
     "firstWords": "I'm going under and this",
     "firstWordsUncertain": false,
+    "act": "solo",
     "note": "Single November 2018, Hit 2019"
   },
   {
@@ -2382,7 +2578,8 @@
     "genre": "Pop",
     "language": "en",
     "firstWords": "White shirt now red my",
-    "firstWordsUncertain": false
+    "firstWordsUncertain": false,
+    "act": "solo"
   },
   {
     "id": "s198",
@@ -2394,7 +2591,8 @@
     "genre": "Dance & Elektro",
     "language": "en",
     "firstWords": "I've been tryna call I've",
-    "firstWordsUncertain": false
+    "firstWordsUncertain": false,
+    "act": "solo"
   },
   {
     "id": "s199",
@@ -2406,7 +2604,8 @@
     "genre": "Pop",
     "language": "en",
     "firstWords": "If you wanna run away",
-    "firstWordsUncertain": false
+    "firstWordsUncertain": false,
+    "act": "solo"
   },
   {
     "id": "s200",
@@ -2418,7 +2617,8 @@
     "genre": "Rock",
     "language": "en",
     "firstWords": "Road shimmer wigglin' the vision",
-    "firstWordsUncertain": true
+    "firstWordsUncertain": true,
+    "act": "band"
   },
   {
     "id": "s201",
@@ -2430,7 +2630,8 @@
     "genre": "Pop",
     "language": "en",
     "firstWords": "I got my driver's license",
-    "firstWordsUncertain": false
+    "firstWordsUncertain": false,
+    "act": "solo"
   },
   {
     "id": "s202",
@@ -2442,7 +2643,8 @@
     "genre": "Pop",
     "language": "en",
     "firstWords": "Every time you come around",
-    "firstWordsUncertain": false
+    "firstWordsUncertain": false,
+    "act": "solo"
   },
   {
     "id": "s203",
@@ -2454,7 +2656,8 @@
     "genre": "Dance & Elektro",
     "language": "en",
     "firstWords": "It's a human sign when",
-    "firstWordsUncertain": true
+    "firstWordsUncertain": true,
+    "act": "duett"
   },
   {
     "id": "s204",
@@ -2466,7 +2669,8 @@
     "genre": "Pop",
     "language": "en",
     "firstWords": "Holdin' me back gravity's holdin'",
-    "firstWordsUncertain": true
+    "firstWordsUncertain": true,
+    "act": "solo"
   },
   {
     "id": "s205",
@@ -2478,7 +2682,8 @@
     "genre": "Pop",
     "language": "en",
     "firstWords": "I have this thing where",
-    "firstWordsUncertain": false
+    "firstWordsUncertain": false,
+    "act": "solo"
   },
   {
     "id": "s206",
@@ -2491,6 +2696,7 @@
     "language": "de",
     "firstWords": "",
     "firstWordsUncertain": true,
+    "act": "solo",
     "note": "Textanfang unbekannt – bitte ergänzen"
   },
   {
@@ -2504,6 +2710,7 @@
     "language": "de",
     "firstWords": "",
     "firstWordsUncertain": true,
+    "act": "solo",
     "note": "Textanfang unbekannt – bitte ergänzen"
   },
   {
@@ -2516,7 +2723,8 @@
     "genre": "Pop",
     "language": "en",
     "firstWords": "We were good we were",
-    "firstWordsUncertain": false
+    "firstWordsUncertain": false,
+    "act": "solo"
   },
   {
     "id": "s209",
@@ -2528,7 +2736,8 @@
     "genre": "Soul, R&B & Disco",
     "language": "en",
     "firstWords": "Something's got a hold of",
-    "firstWordsUncertain": false
+    "firstWordsUncertain": false,
+    "act": "solo"
   },
   {
     "id": "s210",
@@ -2541,6 +2750,7 @@
     "language": "de",
     "firstWords": "",
     "firstWordsUncertain": true,
+    "act": "duett",
     "note": "Textanfang unbekannt – bitte ergänzen"
   },
   {
@@ -2553,7 +2763,8 @@
     "genre": "Pop",
     "language": "en",
     "firstWords": "Now he's thinkin' 'bout me",
-    "firstWordsUncertain": false
+    "firstWordsUncertain": false,
+    "act": "solo"
   },
   {
     "id": "s212",
@@ -2565,7 +2776,8 @@
     "genre": "Pop",
     "language": "en",
     "firstWords": "I want you to stay",
-    "firstWordsUncertain": false
+    "firstWordsUncertain": false,
+    "act": "solo"
   },
   {
     "id": "s213",
@@ -2577,6 +2789,7 @@
     "genre": "Pop",
     "language": "en",
     "firstWords": "I I just woke up",
-    "firstWordsUncertain": false
+    "firstWordsUncertain": false,
+    "act": "duett"
   }
 ]

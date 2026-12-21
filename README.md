@@ -3,7 +3,7 @@
 Eine Web-App fürs iPad: Sie spielt über Spotify Songs auf der Bluetooth-Box ab, ohne Titel oder Interpret
 zu verraten. Alle schreiben auf Papier mit, danach wird auf dem iPad aufgedeckt und die App zählt die Punkte.
 
-**Modi:** Stopp! · Schnell erkennen · Musik-Bingo (mit Druckvorlage) · Zeitleiste
+**Modi:** Stopp! · Schnell erkennen · Musik-Bingo (Glücksrad, 5×5-Karten Leicht/Schwer, Druckvorlage) · Zeitleiste
 
 ---
 

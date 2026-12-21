@@ -38,9 +38,7 @@
   <div class="more">
     <button class="btn" onclick={() => go('songs')}>🎵 Songliste prüfen</button>
     <button class="btn" onclick={() => go('import')}>➕ Playlist importieren</button>
-    {#if g?.setup.mode === 'bingo'}
-      <button class="btn" onclick={() => go('print')}>🖨 Bingo-Karten drucken</button>
-    {/if}
+    <button class="btn" onclick={() => go('print')}>🖨 Bingo-Karten drucken</button>
     <button class="btn" onclick={() => go('help')}>❓ Anleitung</button>
     <button class="btn" onclick={() => go('settings')}>⚙ Einstellungen</button>
   </div>

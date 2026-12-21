@@ -90,6 +90,9 @@ describe('songs.json', () => {
       if (s.firstWords) expect(s.firstWords.trim().split(/\s+/).length).toBeLessThanOrEqual(5);
     }
   });
+  it('jeder Song ist als Band, Solo oder Duett markiert (Bingo „Band oder Solo“)', () => {
+    for (const s of songs) expect(['band', 'solo', 'duett'], `${s.id} act`).toContain(s.act);
+  });
   it('keine doppelten Songs', () => {
     const keys = songs.map((s) => `${s.title}|${s.artist}`.toLowerCase());
     expect(new Set(keys).size).toBe(keys.length);

@@ -9,6 +9,7 @@
   const player = $derived(g.players.find((p) => p.id === active));
   const credits = $derived(g.current.credits[active] || {});
   const open = $derived(Object.entries(credits).filter(([, n]) => n > 0));
+  const markedNow = $derived(Object.keys(g.current.marked || {}).some((k) => k.startsWith(active + ':')));
 
   function tap(i) {
     toggleMark(active, i);
@@ -56,6 +57,9 @@
         {:else}
           <p class="muted small">Tippe auf ein leuchtendes Feld. Nochmal tippen nimmt das Kreuz zurück.</p>
         {/if}
+      {:else if markedNow}
+        <p class="done">✓ Kreuz gesetzt</p>
+        <p class="muted small">Zum Zurücknehmen das Kreuz nochmal antippen.</p>
       {:else}
         <p class="muted">Diesmal kein Kreuz.</p>
       {/if}
@@ -129,6 +133,11 @@
     font-weight: 800;
     padding: 6px 12px;
     border-radius: 999px;
+  }
+  .done {
+    font-weight: 800;
+    color: var(--lime);
+    font-size: 1.2rem;
   }
   .bingo {
     font-family: var(--display);
