@@ -1,5 +1,4 @@
 <script>
-  import { BINGO_LEVELS, levelCategories } from '../lib/game/bingo.js';
   import Stepper from '../components/Stepper.svelte';
   import { PLAYER_COLORS, MODES, loadSetup, loadLastPlayers, newGame, availableSongs, store } from '../lib/game/state.svelte.js';
   import { DECADES, GENRES, LANGUAGES, decadeLabel } from '../lib/game/deck.js';
@@ -17,6 +16,8 @@
 
   const count = $derived(availableSongs($state.snapshot(setup)).length);
   const namesOk = $derived(players.every((p) => p.name.trim()));
+  const isBingo = $derived(setup.mode === 'bingo');
+  const steps = $derived(isBingo ? 1 : 2);
 
   function addPlayer() {
     if (players.length >= 6) return;
@@ -48,7 +49,7 @@
   function start() {
     if (store.game && !store.game.finished && !confirm('Das laufende Spiel wird dabei beendet. Weiter?')) return;
     resetPlayback();
-    newGame($state.snapshot(setup), $state.snapshot(players));
+    newGame($state.snapshot(setup), isBingo ? [] : $state.snapshot(players));
     go('game');
   }
 </script>
@@ -57,30 +58,10 @@
   <div class="row">
     <button class="btn small" onclick={() => (step === 1 ? go('home') : (step = 1))}>← Zurück</button>
     <span class="spacer"></span>
-    <span class="muted">Schritt {step} von 2</span>
+    <span class="muted">Schritt {step} von {steps}</span>
   </div>
 
   {#if step === 1}
-    <h2 style="margin-top:16px">Wer spielt mit?</h2>
-    <div class="grid players">
-      {#each players as p, i}
-        <div class="prow" style="--c:{p.color}">
-          <button class="swatch" onclick={() => cycleColor(p)} aria-label="Farbe wechseln"></button>
-          <input bind:value={p.name} placeholder="Name Spieler {i + 1}" maxlength="16" enterkeyhint="next" />
-          {#if players.length > 1}
-            <button class="icon-btn" onclick={() => players.splice(i, 1)} aria-label="Spieler entfernen">✕</button>
-          {/if}
-        </div>
-      {/each}
-    </div>
-    <div class="row" style="margin-top:16px">
-      <button class="btn" onclick={addPlayer} disabled={players.length >= 6}>＋ Spieler</button>
-      <span class="muted small">1–6 Spieler · Farbkreis antippen = andere Farbe</span>
-    </div>
-    <div class="row" style="justify-content:flex-end; margin-top:26px">
-      <button class="btn primary big" disabled={!namesOk} onclick={() => (step = 2)}>Weiter ▶</button>
-    </div>
-  {:else}
     <h2 style="margin-top:16px">Spielmodus</h2>
     <div class="modes">
       {#each Object.entries(MODES) as [id, m]}
@@ -95,36 +76,6 @@
     <section class="panel opts">
       {#if setup.mode === 'stopp'}
         <div class="opt"><span>Countdown nach „Stopp!“</span><Stepper bind:value={setup.countdown} min={0} max={30} suffix=" s" /></div>
-      {/if}
-      {#if setup.mode === 'bingo'}
-        <div class="opt">
-          <span>Kartenseite</span>
-          <div class="chips">
-            {#each Object.entries(BINGO_LEVELS) as [id, lv]}
-              <button class={['chip', { on: setup.bingoLevel === id }]} onclick={() => (setup.bingoLevel = id)}>{lv.label}</button>
-            {/each}
-          </div>
-        </div>
-        <div class="cats">
-          {#each levelCategories(setup.bingoLevel) as c}
-            <span class="catchip" style="--c:{c.color}">{c.label}</span>
-          {/each}
-        </div>
-        <div class="opt">
-          <span>Bingo-Karten</span>
-          <div class="chips">
-            <button class={['chip', { on: setup.bingoCards === 'app' }]} onclick={() => (setup.bingoCards = 'app')}>In der App</button>
-            <button class={['chip', { on: setup.bingoCards === 'papier' }]} onclick={() => (setup.bingoCards = 'papier')}>Eigene Karten</button>
-          </div>
-        </div>
-        <p class="muted small hint">
-          {#if setup.bingoCards === 'app'}
-            Jeder bekommt eine 5×5-Karte in der App und kreuzt auf dem iPad an. Die App erkennt das Bingo.
-          {:else}
-            Ihr spielt mit Karten auf dem Tisch (gekauft oder über „Karten drucken“). Wer Bingo hat, ruft es – oben auf „BINGO!“ tippen.
-          {/if}
-        </p>
-        <div class="opt"><span>Runden</span><Stepper bind:value={setup.bingoRounds} min={1} max={100} /></div>
       {/if}
       {#if setup.mode === 'schnell' || setup.mode === 'bingo'}
         <div class="opt">
@@ -198,7 +149,34 @@
     </section>
 
     <div class="row" style="justify-content:flex-end; margin-top:10px">
-      <button class="btn primary big" disabled={count < minNeeded()} onclick={start}>Los geht's! 🎶</button>
+      {#if isBingo}
+        <button class="btn primary big" disabled={count < minNeeded()} onclick={start}>Los geht's! 🎶</button>
+      {:else}
+        <button class="btn primary big" disabled={count < minNeeded()} onclick={() => (step = 2)}>Weiter ▶</button>
+      {/if}
+    </div>
+  {:else}
+    <h2 style="margin-top:16px">Wer spielt mit?</h2>
+    <div class="grid players">
+      {#each players as p, i}
+        <div class="prow" style="--c:{p.color}">
+          <button class="swatch" onclick={() => cycleColor(p)} aria-label="Farbe wechseln"></button>
+          <input bind:value={p.name} placeholder="Name Spieler {i + 1}" maxlength="16" enterkeyhint="next" />
+          {#if players.length > 1}
+            <button class="icon-btn" onclick={() => players.splice(i, 1)} aria-label="Spieler entfernen">✕</button>
+          {/if}
+        </div>
+      {/each}
+    </div>
+    <div class="row" style="margin-top:16px">
+      <button class="btn" onclick={addPlayer} disabled={players.length >= 6}>＋ Spieler</button>
+      <span class="muted small">1–6 Spieler · Farbkreis antippen = andere Farbe</span>
+    </div>
+    {#if count < minNeeded()}
+      <p class="count bad" style="margin-top:16px">Nur {count} Songs passen – für {players.length} Spieler braucht es mindestens {minNeeded()}.</p>
+    {/if}
+    <div class="row" style="justify-content:flex-end; margin-top:26px">
+      <button class="btn primary big" disabled={!namesOk || count < minNeeded()} onclick={start}>Los geht's! 🎶</button>
     </div>
   {/if}
 </div>
@@ -279,21 +257,5 @@
   }
   .count.bad {
     color: var(--red);
-  }
-  .cats {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-  }
-  .catchip {
-    border: 2px solid var(--c);
-    color: var(--c);
-    border-radius: 999px;
-    padding: 4px 10px;
-    font-weight: 700;
-    font-size: 0.9rem;
-  }
-  .hint {
-    margin: 0;
   }
 </style>

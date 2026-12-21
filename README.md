@@ -3,7 +3,7 @@
 Eine Web-App fürs iPad: Sie spielt über Spotify Songs auf der Bluetooth-Box ab, ohne Titel oder Interpret
 zu verraten. Alle schreiben auf Papier mit, danach wird auf dem iPad aufgedeckt und die App zählt die Punkte.
 
-**Modi:** Stopp! · Schnell erkennen · Musik-Bingo (Glücksrad, 5×5-Karten Leicht/Schwer, Druckvorlage) · Zeitleiste
+**Modi:** Stopp! · Schnell erkennen · Musik-Bingo (echtes Glücksrad und Papierkarten auf dem Tisch, die App spielt den Song und dreht die Lösungskarte um; Druckvorlage Leicht/Schwer) · Zeitleiste
 
 ---
 
@@ -55,8 +55,8 @@ das eine Konto auf dem iPad.
 6. Zurück in der Musik-App: **„Geräte suchen“** → das iPad auswählen → **„Testsong abspielen (geheim)“**.
    Die Musik kommt aus der Box, ein Titel wird nicht angezeigt.
 7. In der Spotify-App: **Einstellungen → Wiedergabe → Autoplay ausschalten**, damit nach dem Song nicht einfach weitergespielt wird.
-8. Einmal **Songliste prüfen → „Fehlende Spotify-Songs suchen“** laufen lassen (≈ 2 Minuten). Danach sind alle
-   Songs mit Spotify verknüpft, und du kannst falsche Treffer (Live- oder Karaoke-Versionen) per 🔗 ersetzen.
+8. Optional: **Songliste prüfen → „Fehlende Spotify-Songs suchen“**. Bei über 2000 Songs dauert das lange (eher 20–30 Minuten).
+   Nötig ist es nicht, denn jeder Song wird beim ersten Abspielen automatisch gesucht. Falsche Treffer (Live- oder Karaoke-Versionen) kannst du per 🔗 ersetzen.
 
 ### Was sich nicht verstecken lässt
 
@@ -86,7 +86,7 @@ Diese Stellen steuert aber Spotify bzw. iOS, nicht diese App:
 
 ## Songliste
 
-`src/data/songs.json` enthält 213 kuratierte Songs von 1958 bis 2024, davon 43 deutsche. Felder:
+`src/data/songs.json` enthält 2157 Songs von 1958 bis 2025, davon 420 deutsche und 88 in anderen Sprachen. Felder:
 
 ```json
 {
@@ -134,6 +134,6 @@ src/
 │  └─ state.svelte.js         Spielablauf aller Modi (gespeichert im localStorage)
 ├─ lib/spotify/               PKCE-Login, API-Hülle, Connect-Steuerung, Suche, Playlist-Import
 ├─ lib/playback.svelte.js     Wiedergabe-Status für die Oberfläche (ohne Titel!)
-├─ components/                Equalizer, Wendekarte, Countdown, Bingo-Karte, Spielansichten
+├─ components/                Equalizer, Wendekarte, Countdown, Spielansichten
 └─ screens/                   Start, Einstellungen, Neues Spiel, Spiel, Siegerehrung, Songliste, Import, Druck, Hilfe
 ```

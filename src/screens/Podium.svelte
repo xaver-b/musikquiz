@@ -2,8 +2,6 @@
   import { store, standings, newGame, quitGame } from '../lib/game/state.svelte.js';
   import { unitLabel } from '../lib/game/scoring.js';
   import { go } from '../lib/ui.svelte.js';
-  import { findBingo } from '../lib/game/bingo.js';
-  import BingoCard from '../components/BingoCard.svelte';
 
   const g = $derived(store.game);
   const list = $derived(standings());
@@ -13,7 +11,6 @@
     rounds: 'Alle Runden gespielt',
     target: 'Zielpunktzahl erreicht',
     deck: 'Keine Songs mehr übrig',
-    bingo: 'BINGO!',
     timeline: 'Zeitleiste voll!',
     abbruch: 'Spiel beendet',
   };
@@ -25,6 +22,8 @@
     color: ['#ff2bd6', '#22e6ff', '#b6ff3b', '#ffe14d', '#ff8a3d', '#a774ff'][i % 6],
     rot: (i * 47) % 360,
   }));
+
+  const isBingo = $derived(g.setup.mode === 'bingo');
 
   function again() {
     const setup = $state.snapshot(g.setup);
@@ -45,54 +44,46 @@
 </div>
 
 <div class="screen podium-screen">
-  <p class="reason center">{reasonText[g.endReason] || ''}</p>
-  {#if g.setup.mode === 'bingo' && g.setup.bingoCards === 'papier' && g.endReason !== 'bingo'}
-    <p class="center muted">Niemand hat Bingo – gewertet wird, wer am öftesten richtig lag (= die meisten Kreuze).</p>
-  {/if}
-  <h1 class="center neon-pink">
-    {#if winners.length > 1}Gleichstand!{:else}{winners[0]?.name} gewinnt!{/if}
-  </h1>
-  {#if winners.length > 1}
-    <p class="center" style="font-size:1.4rem">{winners.map((w) => w.name).join(' & ')}</p>
-  {/if}
+  {#if isBingo}
+    <h1 class="center neon-pink">Alle Songs gespielt – {g.played.length} Songs</h1>
+  {:else}
+    <p class="reason center">{reasonText[g.endReason] || ''}</p>
+    <h1 class="center neon-pink">
+      {#if winners.length > 1}Gleichstand!{:else}{winners[0]?.name} gewinnt!{/if}
+    </h1>
+    {#if winners.length > 1}
+      <p class="center" style="font-size:1.4rem">{winners.map((w) => w.name).join(' & ')}</p>
+    {/if}
 
-  {#if g.players.length > 1}
-    <div class="stairs">
-      {#each top3 as p, i}
-        {#if p}
-          <div class="step s{p.place <= 3 ? p.place : 3}" style="--c:{p.color}; animation-delay:{[0.4, 0.9, 0][i]}s">
-            <div class="who">
-              {#if p.place === 1}<div class="crown">👑</div>{/if}
-              <div class="name">{p.name}</div>
-              <div class="pts">{p.score} {unitLabel(g.setup.mode, p.score)}</div>
+    {#if g.players.length > 1}
+      <div class="stairs">
+        {#each top3 as p, i}
+          {#if p}
+            <div class="step s{p.place <= 3 ? p.place : 3}" style="--c:{p.color}; animation-delay:{[0.4, 0.9, 0][i]}s">
+              <div class="who">
+                {#if p.place === 1}<div class="crown">👑</div>{/if}
+                <div class="name">{p.name}</div>
+                <div class="pts">{p.score} {unitLabel(g.setup.mode, p.score)}</div>
+              </div>
+              <div class="block"><span>{p.place}</span></div>
             </div>
-            <div class="block"><span>{p.place}</span></div>
-          </div>
-        {:else}
-          <div></div>
-        {/if}
+          {:else}
+            <div></div>
+          {/if}
+        {/each}
+      </div>
+    {/if}
+
+    <div class="panel full">
+      {#each list as p (p.id)}
+        <div class="line" style="--c:{p.color}">
+          <span class="pl">{p.place}.</span>
+          <span class="nm">{p.name}</span>
+          <span class="sc">{p.score} <small>{unitLabel(g.setup.mode, p.score)}</small></span>
+        </div>
       {/each}
     </div>
   {/if}
-
-  {#if g.setup.mode === 'bingo'}
-    {const w = $derived(g.players.find((p) => p.card && findBingo(p.card)))}
-    {#if w}
-      <div class="wincard">
-        <BingoCard card={w.card} />
-      </div>
-    {/if}
-  {/if}
-
-  <div class="panel full">
-    {#each list as p (p.id)}
-      <div class="line" style="--c:{p.color}">
-        <span class="pl">{p.place}.</span>
-        <span class="nm">{p.name}</span>
-        <span class="sc">{p.score} <small>{unitLabel(g.setup.mode, p.score)}</small></span>
-      </div>
-    {/each}
-  </div>
 
   <div class="row" style="justify-content:center; margin-top:24px">
     <button class="btn primary big" onclick={again}>Nochmal spielen</button>
@@ -163,10 +154,6 @@
   }
   .s3 .block {
     height: 110px;
-  }
-  .wincard {
-    max-width: 480px;
-    margin: 0 auto 24px;
   }
   .full {
     max-width: 640px;

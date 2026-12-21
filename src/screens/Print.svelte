@@ -3,34 +3,28 @@
   import { createCard, BINGO_LEVELS, levelCategories, categoryById } from '../lib/game/bingo.js';
   import { go } from '../lib/ui.svelte.js';
 
-  // Karten des laufenden Bingo-Spiels – oder neue, leere Karten zum Ausdrucken
+  // Immer frische, zufällige Karten zum Ausdrucken
   const g = store.game;
-  const fromGame = g?.setup.mode === 'bingo';
   let extra = $state(4);
   let pickLevel = $state('leicht');
-  const level = $derived(fromGame ? g.setup.bingoLevel || 'leicht' : pickLevel);
-  const fresh = $derived(Array.from({ length: extra }, (_, i) => ({ name: `Karte ${i + 1}`, color: '#333', card: createCard(pickLevel) })));
-  const cards = $derived(fromGame ? g.players : fresh);
+  const level = $derived(pickLevel);
+  const cards = $derived(Array.from({ length: extra }, (_, i) => ({ name: `Karte ${i + 1}`, color: '#333', card: createCard(pickLevel) })));
 </script>
 
 <div class="screen no-print">
   <div class="row">
-    <button class="btn small" onclick={() => go(fromGame ? 'game' : 'home')}>← Zurück</button>
+    <button class="btn small" onclick={() => go(g && !g.finished ? 'game' : 'home')}>← Zurück</button>
     <span class="spacer"></span>
     <button class="btn primary" onclick={() => window.print()}>🖨 Drucken / als PDF sichern</button>
   </div>
   <p class="muted small" style="margin-top:12px">
-    {#if fromGame}
-      Das sind die Karten aus dem laufenden Spiel. Kreuze auf Papier oder auf dem iPad – beides geht.
-    {:else}
-      Kein Bingo-Spiel aktiv: Hier sind zufällige Karten.
-      Anzahl: <button class="btn small" onclick={() => (extra = Math.max(1, extra - 1))}>−</button> {extra}
-      <button class="btn small" onclick={() => (extra = Math.min(12, extra + 1))}>+</button>
-      · Seite:
-      {#each Object.entries(BINGO_LEVELS) as [id, lv]}
-        <button class={['btn', 'small', { primary: pickLevel === id }]} onclick={() => (pickLevel = id)}>{lv.label}</button>
-      {/each}
-    {/if}
+    Zufällige Karten zum Ausdrucken.
+    Anzahl: <button class="btn small" onclick={() => (extra = Math.max(1, extra - 1))}>−</button> {extra}
+    <button class="btn small" onclick={() => (extra = Math.min(12, extra + 1))}>+</button>
+    · Seite:
+    {#each Object.entries(BINGO_LEVELS) as [id, lv]}
+      <button class={['btn', 'small', { primary: pickLevel === id }]} onclick={() => (pickLevel = id)}>{lv.label}</button>
+    {/each}
     Auf dem iPad: Drucken → mit zwei Fingern auf die Vorschau aufziehen → Teilen → „In Dateien sichern“ ergibt ein PDF.
   </p>
 </div>
@@ -47,7 +41,6 @@
           {const c = $derived(categoryById[f.cat])}
           <div class="cell" style="--c:{c.color}">
             <span><em>{c.icon}</em>{c.short}</span>
-            {#if f.marked}<b>✕</b>{/if}
           </div>
         {/each}
       </div>
@@ -57,7 +50,7 @@
         {/each}
       </div>
       <p class="rule">
-        Kugel drehen, Song hören, Karte umdrehen: Wer die gedrehte Kategorie richtig hatte, kreuzt ein Feld
+        Glücksrad drehen, Song hören, Karte umdrehen: Wer die gedrehte Kategorie richtig hatte, kreuzt ein Feld
         dieser Farbe an. Reihe, Spalte oder Diagonale voll = BINGO!
       </p>
     </div>
@@ -125,11 +118,6 @@
     font-style: normal;
     font-family: var(--display);
     font-size: 1.1rem;
-  }
-  .cell b {
-    position: absolute;
-    font-size: 2.6rem;
-    color: #111;
   }
   .legend {
     display: flex;

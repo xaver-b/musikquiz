@@ -42,13 +42,16 @@
 
   <section class="panel">
     <h3>🎯 Musik-Bingo</h3>
+    <p>
+      Glücksrad und Bingo-Karten liegen echt auf dem Tisch – die App spielt nur den Song und deckt die Lösung auf.
+    </p>
     <ol class="steps">
-      <li><strong>Kugel drehen</strong> – das Glücksrad bleibt auf einer Kategorie stehen.</li>
-      <li><strong>Song abspielen</strong> – er läuft so viele Sekunden, wie eingestellt (z. B. 10 oder 15).</li>
-      <li>Jeder schreibt seine Antwort zur Kategorie auf.</li>
-      <li><strong>Karte umdrehen</strong> – Jahr, Titel, Interpret und die Lösung zur Kategorie erscheinen.</li>
-      <li>Wer richtig lag, kreuzt auf seiner 5×5-Karte <strong>ein</strong> Feld in der Farbe der Kategorie an.</li>
-      <li>Wer zuerst eine Reihe, Spalte oder Diagonale voll hat, ruft <strong>BINGO!</strong> und gewinnt.</li>
+      <li><strong>Glücksrad drehen</strong> – es bleibt auf einer Kategorie stehen.</li>
+      <li><strong>Song starten</strong> – die App spielt ihn so viele Sekunden, wie eingestellt (z. B. 10 oder 15).</li>
+      <li>Jeder überlegt sich seine Antwort zur Kategorie.</li>
+      <li><strong>„Karte umdrehen“</strong> – Jahr, Titel, Interpret, Jahrzehnt, Band/Solo und „Vor 2000“ erscheinen.</li>
+      <li>Wer richtig lag, kreuzt auf seiner Papierkarte <strong>ein</strong> Feld in der Farbe der Kategorie an.</li>
+      <li><strong>„Nächster Song“</strong> – weiter geht's. Wer zuerst eine Reihe, Spalte oder Diagonale voll hat, ruft <strong>BINGO!</strong></li>
     </ol>
     {#each Object.values(BINGO_LEVELS) as lv}
       <p style="margin:12px 0 6px"><strong>{lv.label}</strong></p>
@@ -58,8 +61,8 @@
     {/each}
     <p class="small muted" style="margin-top:12px">
       „Band oder Solo“: Ist es eine Band oder ein/e Solokünstler/in? „Vor 2000?“: Erschien der Song vor dem Jahr 2000?
-      „Jahr ±4“: Das geschätzte Jahr darf höchstens 4 Jahre daneben liegen. Karten gibt es in der App oder zum
-      Ausdrucken (Menü → Bingo-Karten drucken). Mit eigenen Karten tippt ihr oben auf „BINGO!“, sobald jemand gewonnen hat.
+      „Jahr ±4“: Das geschätzte Jahr darf höchstens 4 Jahre daneben liegen. Karten zum Ausdrucken gibt es im Menü
+      unter „Bingo-Karten drucken“.
     </p>
   </section>
 

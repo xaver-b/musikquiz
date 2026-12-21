@@ -28,12 +28,19 @@
     return i?.releaseDate ? Number(i.releaseDate.slice(0, 4)) : null;
   }
 
+  let limit = $state(100);
+  $effect(() => {
+    filter;
+    query;
+    limit = 100;
+  });
+  const page = $derived(shown.slice(0, limit));
   const shown = $derived.by(() => {
     cacheTick;
     const q = query.trim().toLowerCase();
     return songs.filter((s) => {
       if (q && !`${s.title} ${s.artist} ${s.year}`.toLowerCase().includes(q)) return false;
-      if (filter === 'unsicher') return s.yearUncertain || s.firstWordsUncertain || !s.firstWords;
+      if (filter === 'unsicher') return s.yearUncertain || s.firstWordsUncertain;
       if (filter === 'fehlt') return !info(s);
       if (filter === 'abweichung') {
         const y = spotifyYear(s);
@@ -163,7 +170,7 @@
   <p class="muted small">{shown.length} Songs. „Spotify-Jahr früher“ heißt: Spotify kennt eine Veröffentlichung vor unserem Jahr – dann lohnt ein Blick.</p>
 
   <div class="list">
-    {#each shown as s (s.id)}
+    {#each page as s (s.id)}
       {const i = $derived(info(s))}
       {const sy = $derived(spotifyYear(s))}
       <div class="item">
@@ -210,6 +217,9 @@
         </div>
       </div>
     {/each}
+    {#if shown.length > limit}
+      <button class="btn block" onclick={() => (limit += 200)}>Weitere {Math.min(200, shown.length - limit)} anzeigen ({shown.length - limit} übrig)</button>
+    {/if}
   </div>
 </div>
 

@@ -6,6 +6,7 @@ import { VitePWA } from 'vite-plugin-pwa';
 const BASE = process.env.BASE_PATH || '/musikquiz/';
 
 export default defineConfig({
+  build: { chunkSizeWarningLimit: 1500 },
   base: BASE,
   plugins: [
     svelte(),

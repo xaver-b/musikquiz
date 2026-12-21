@@ -2,7 +2,6 @@
 import { allSongs, songById } from '../library.js';
 import { createDeck, drawNext, filterSongs } from './deck.js';
 import { scoreAnswer, ranking } from './scoring.js';
-import { createCard, spinCategory, markField, unmarkField, findBingo, canMarkAny } from './bingo.js';
 import { isCorrectSlot, insertCard } from './timeline.js';
 
 const K_GAME = 'mq.game';
@@ -25,7 +24,7 @@ export const MODES = {
   bingo: {
     label: 'Musik-Bingo',
     icon: '🎯',
-    text: 'Kugel drehen, Kategorie erraten, Feld in der Farbe ankreuzen. Wer zuerst eine Reihe voll hat, ruft BINGO!',
+    text: 'Ihr dreht euer Glücksrad und kreuzt auf euren Karten an – die App spielt nur den Song und deckt die Lösung auf.',
   },
   zeitleiste: {
     label: 'Zeitleiste',
@@ -42,9 +41,6 @@ export const DEFAULT_SETUP = {
   snippet: 10,
   points: { title: 3, artist: 3, words: 3 },
   end: { type: 'rounds', rounds: 10, target: 60 },
-  bingoLevel: 'leicht', // 'leicht' | 'schwer'
-  bingoCards: 'app', // 'app' = Karten in der App, 'papier' = eigene Karten auf dem Tisch
-  bingoRounds: 20,
   timelineGoal: 8,
 };
 
@@ -73,10 +69,13 @@ export function loadLastPlayers() {
   return read(K_PLAYERS, []);
 }
 
-// Alte Bingo-Spiele (4×4-Karten von vor dem Glücksrad) passen nicht mehr zum neuen Ablauf
+// Alte Bingo-Spiele (mit Karten in der App) passen nicht mehr zum neuen Ablauf
 function loadGame() {
   const g = read(K_GAME, null);
-  if (g?.setup?.mode === 'bingo' && !g.setup.bingoLevel) return null;
+  if (g?.setup?.mode === 'bingo') {
+    const phase = g.current?.phase;
+    if (g.players?.some((p) => p.card) || phase === 'spin' || phase === 'mark') return null;
+  }
   return g;
 }
 
@@ -94,7 +93,8 @@ export function availableSongs(setup) {
 /** Neues Spiel. players: [{ name, color }] */
 export function newGame(setup, players) {
   localStorage.setItem(K_SETUP, JSON.stringify(setup));
-  localStorage.setItem(K_PLAYERS, JSON.stringify(players.map(({ name, color }) => ({ name, color }))));
+  // Bingo kommt ohne Spieler aus – dann die zuletzt gespeicherten Namen nicht überschreiben
+  if (players.length) localStorage.setItem(K_PLAYERS, JSON.stringify(players.map(({ name, color }) => ({ name, color }))));
 
   const songs = availableSongs(setup);
   let deck = createDeck(songs);
@@ -105,7 +105,6 @@ export function newGame(setup, players) {
     name: p.name.trim() || `Spieler ${i + 1}`,
     color: p.color,
     score: 0,
-    card: setup.mode === 'bingo' ? createCard(setup.bingoLevel) : null,
     timeline: [],
   }));
 
@@ -153,14 +152,12 @@ export function nextRound() {
   if (g.setup.mode === 'zeitleiste' && g.round > 1) g.turn = (g.turn + 1) % g.players.length;
   g.current = {
     songId: r.id,
-    phase: g.setup.mode === 'bingo' ? 'spin' : 'playing',
-    category: null,
+    phase: 'playing',
     answers: Object.fromEntries(
       g.players.map((p) => [p.id, { title: false, artist: false, words: false, genre: false, yearGuess: '' }]),
     ),
     results: null,
     credits: null,
-    marked: {},
     slot: null,
     correct: null,
   };
@@ -217,97 +214,6 @@ export function checkEnd() {
   if (end.type === 'target' && g.players.some((p) => p.score >= end.target)) return finish('target');
   if (!g.deck.length) return finish('deck');
   nextRound();
-}
-
-// ---------- Bingo ----------
-
-/** Kugel drehen: legt die Kategorie dieser Runde fest. */
-export function spin() {
-  const g = store.game;
-  const r = spinCategory(g.setup.bingoLevel);
-  g.current.category = r.category.id;
-  save();
-  return r;
-}
-
-export function toggleCorrect(playerId) {
-  const a = store.game.current.answers[playerId];
-  a.correct = !a.correct;
-  save();
-}
-
-/** Nach dem Aufdecken: Wer richtig lag, darf ein Feld in der Farbe ankreuzen. */
-export function commitBingo() {
-  const g = store.game;
-  const song = currentSong();
-  const cat = g.current.category;
-  const credits = {};
-  for (const p of g.players) credits[p.id] = g.current.answers[p.id].correct ? { [cat]: 1 } : {};
-  g.current.credits = credits;
-  g.history.push({ songId: song.id, category: cat, credits: $state.snapshot(credits) });
-  if (g.setup.bingoCards === 'papier') {
-    // Eigene Karten: Jeder kreuzt auf dem Tisch an, die App zählt nur mit.
-    for (const p of g.players) if (g.current.answers[p.id].correct) p.score += 1;
-    save();
-    return bingoNext();
-  }
-  g.current.phase = 'mark';
-  save();
-}
-
-/** Papier-Modus: Jemand ruft BINGO! */
-export function declareBingo(playerIds) {
-  const g = store.game;
-  g.winners = playerIds;
-  finish('bingo');
-}
-
-function bingoNext() {
-  const g = store.game;
-  if (g.round >= (g.setup.bingoRounds || 20)) return finish('rounds');
-  if (!g.deck.length) return finish('deck');
-  nextRound();
-}
-
-export function toggleMark(playerId, index) {
-  const g = store.game;
-  const p = g.players.find((x) => x.id === playerId);
-  const credits = g.current.credits[playerId] || {};
-  const marked = (g.current.marked ??= {});
-  const key = `${playerId}:${index}`;
-  let r;
-  if (p.card[index].marked) {
-    // Nur Kreuze aus dieser Runde dürfen zurückgenommen werden
-    if (!marked[key]) return false;
-    r = unmarkField(p.card, index, credits);
-    if (r.ok) delete marked[key];
-  } else {
-    r = markField(p.card, index, credits);
-    if (r.ok) marked[key] = true;
-  }
-  if (!r.ok) return false;
-  p.card = r.card;
-  g.current.credits[playerId] = r.credits;
-  save();
-  return true;
-}
-
-export function canStillMark(playerId) {
-  const g = store.game;
-  const p = g.players.find((x) => x.id === playerId);
-  return canMarkAny(p.card, g.current.credits?.[playerId] || {});
-}
-
-export function finishMarking() {
-  const g = store.game;
-  // Punktestand im Bingo = Anzahl Kreuze (für die Rangliste, falls niemand Bingo hat)
-  for (const p of g.players) p.score = p.card.filter((f) => f.marked).length;
-  const winners = g.players.filter((p) => findBingo(p.card)).map((p) => p.id);
-  if (winners.length) {
-    g.winners = winners;
-    return finish('bingo');
-  }
-  bingoNext();
 }
 
 // ---------- Zeitleiste ----------
