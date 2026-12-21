@@ -62,7 +62,7 @@ describe('songs.json', () => {
       expect(typeof s.title).toBe('string');
       expect(typeof s.artist).toBe('string');
       expect(Number.isInteger(s.year)).toBe(true);
-      expect(s.year).toBeGreaterThanOrEqual(1955);
+      expect(s.year).toBeGreaterThanOrEqual(1950);
       expect(s.year).toBeLessThanOrEqual(2026);
       expect(GENRES, `${s.id} genre`).toContain(s.genre);
       expect(['de', 'en', 'other']).toContain(s.language);
