@@ -12,7 +12,7 @@
     <h3>Vor dem Spiel</h3>
     <ol class="steps">
       <li>Musikbox per Bluetooth mit dem iPad verbinden.</li>
-      <li>Spotify-App öffnen, kurz einen Song starten, pausieren. (Autoplay in Spotify ausschalten!)</li>
+      <li>Spotify-App öffnen, einen Song starten und laufen lassen, dann zum Quiz wechseln. (Autoplay in Spotify ausschalten!)</li>
       <li>Musik-App öffnen, „Neues Spiel“ – Spieler eintragen, Modus wählen.</li>
       <li>Jeder hat Zettel und Stift. Das iPad liegt in der Mitte.</li>
     </ol>

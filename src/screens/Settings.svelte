@@ -141,7 +141,8 @@
   <section class="panel">
     <h3>3. Wiedergabegerät &amp; Test</h3>
     <p class="muted small">
-      Öffne die Spotify-App auf dem iPad, starte kurz einen Song und pausiere ihn. Dann hier „Geräte suchen“.
+      Öffne die Spotify-App auf dem iPad (gleiches Konto!), starte einen Song und <strong>lass ihn laufen</strong>. Dann sofort hierher
+      zurück und „Geräte suchen“. Pausiert legt iOS Spotify nach kurzer Zeit schlafen, dann fehlt das iPad in der Liste.
     </p>
     <div class="row">
       <button class="btn" onclick={loadDevices} disabled={!loggedIn || busy}>🔍 Geräte suchen</button>

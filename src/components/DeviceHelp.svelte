@@ -47,7 +47,8 @@
         Die <strong>Spotify-App</strong> auf dem iPad öffnen (gleiches Konto wie hier).
         <a href="spotify:" class="btn small cyan" style="margin-left:8px">Spotify öffnen</a>
       </li>
-      <li>Dort irgendeinen Song kurz starten und gleich wieder <strong>pausieren</strong>. So meldet sich die App bei Spotify an.</li>
+      <li>Dort irgendeinen Song starten und <strong>laufen lassen</strong> (nicht pausieren – sonst legt iOS Spotify schlafen und das iPad verschwindet aus der Liste).</li>
+      <li>Prüfen: In der Spotify-App muss <strong>dasselbe Konto</strong> angemeldet sein wie hier im Quiz.</li>
       <li>Zurück zum Quiz wechseln und auf „Nochmal versuchen“ tippen.</li>
     </ol>
     <p class="small muted">

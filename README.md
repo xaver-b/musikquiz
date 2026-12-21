@@ -51,7 +51,7 @@ das eine Konto auf dem iPad.
 3. In der App: **Einstellungen →** Client-ID einfügen → **„Speichern“** → **„Mit Spotify anmelden“**.
    (Alternativ trage ich dir die Client-ID fest in `src/config.js` ein, dann entfällt das Einfügen.)
 4. Box per Bluetooth mit dem iPad verbinden.
-5. **Spotify-App** öffnen, einen beliebigen Song kurz starten und pausieren.
+5. **Spotify-App** öffnen (gleiches Konto!), einen beliebigen Song starten und **laufen lassen**. Pausiert legt iOS Spotify schnell schlafen, dann fehlt das iPad in der Geräteliste.
 6. Zurück in der Musik-App: **„Geräte suchen“** → das iPad auswählen → **„Testsong abspielen (geheim)“**.
    Die Musik kommt aus der Box, ein Titel wird nicht angezeigt.
 7. In der Spotify-App: **Einstellungen → Wiedergabe → Autoplay ausschalten**, damit nach dem Song nicht einfach weitergespielt wird.
