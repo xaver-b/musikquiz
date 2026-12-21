@@ -12,7 +12,7 @@
 <div class="screen home">
   <div class="hero">
     <div class="eq"><Equalizer bars={18} /></div>
-    <h1 class="logo"><span class="neon-pink">OHR</span><span class="neon-cyan">WURM</span></h1>
+    <h1 class="logo"><span class="neon-pink">MU</span><span class="neon-cyan">SIK</span></h1>
     <p class="tag">Das Familien-Musikquiz</p>
   </div>
 

@@ -13,8 +13,8 @@ export default defineConfig({
       registerType: 'autoUpdate',
       includeAssets: ['favicon.svg', 'apple-touch-icon.png'],
       manifest: {
-        name: 'Ohrwurm – Familien-Musikquiz',
-        short_name: 'Ohrwurm',
+        name: 'Musik – Familien-Musikquiz',
+        short_name: 'Musik',
         description: 'Das Familien-Musikquiz mit Spotify',
         lang: 'de',
         theme_color: '#0a0612',

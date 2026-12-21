@@ -13,7 +13,7 @@
     <ol class="steps">
       <li>Musikbox per Bluetooth mit dem iPad verbinden.</li>
       <li>Spotify-App öffnen, kurz einen Song starten, pausieren. (Autoplay in Spotify ausschalten!)</li>
-      <li>Ohrwurm öffnen, „Neues Spiel“ – Spieler eintragen, Modus wählen.</li>
+      <li>Musik-App öffnen, „Neues Spiel“ – Spieler eintragen, Modus wählen.</li>
       <li>Jeder hat Zettel und Stift. Das iPad liegt in der Mitte.</li>
     </ol>
   </section>
@@ -63,7 +63,7 @@
   <section class="panel">
     <h3>Was man nicht verstecken kann</h3>
     <p class="small">
-      Ohrwurm selbst zeigt während des Songs nie Titel oder Interpret. Aber: Sperrbildschirm und Kontrollzentrum des
+      Die App selbst zeigt während des Songs nie Titel oder Interpret. Aber: Sperrbildschirm und Kontrollzentrum des
       iPads, Boxen mit Display, die Spotify-App selbst und andere Handys mit demselben Spotify-Konto können den Titel
       anzeigen. Das steuert Spotify bzw. iOS. Tipps dazu stehen in den Einstellungen.
     </p>

@@ -159,7 +159,7 @@
         <div class="opt col">
           <span>Quellen</span>
           <div class="chips">
-            <button class={['chip', { on: setup.sources.builtin }]} onclick={() => (setup.sources.builtin = !setup.sources.builtin)}>Ohrwurm-Liste</button>
+            <button class={['chip', { on: setup.sources.builtin }]} onclick={() => (setup.sources.builtin = !setup.sources.builtin)}>Standard-Liste</button>
             <button class={['chip', { on: setup.sources.custom }]} onclick={() => (setup.sources.custom = !setup.sources.custom)}>Eigene Playlists</button>
           </div>
         </div>

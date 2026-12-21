@@ -33,7 +33,7 @@
   {#each cards as p}
     <div class="sheet">
       <div class="head">
-        <span class="brand">OHRWURM · Musik-Bingo</span>
+        <span class="brand">MUSIK · Bingo</span>
         <span class="pname" style="border-color:{p.color}">{p.name}</span>
       </div>
       <div class="board">

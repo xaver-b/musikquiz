@@ -1,4 +1,4 @@
-# Ohrwurm – das Familien-Musikquiz
+# Musik – das Familien-Musikquiz
 
 Eine Web-App fürs iPad: Sie spielt über Spotify Songs auf der Bluetooth-Box ab, ohne Titel oder Interpret
 zu verraten. Alle schreiben auf Papier mit, danach wird auf dem iPad aufgedeckt und die App zählt die Punkte.
@@ -29,7 +29,7 @@ das eine Konto auf dem iPad.
    Beim ersten Mal die Entwickler-Bedingungen akzeptieren (und ggf. die E-Mail bestätigen).
 2. Klicke auf **„Create app“**.
 3. Fülle aus:
-   - **App name:** `Ohrwurm` (frei wählbar)
+   - **App name:** `Musik` (frei wählbar)
    - **App description:** `Familien-Musikquiz` (frei wählbar)
    - **Website:** kann leer bleiben (oder die GitHub-Pages-Adresse)
    - **Redirect URIs:** die Adresse aus Schritt 1, z. B. `https://xaver-b.github.io/musikquiz/`
@@ -52,7 +52,7 @@ das eine Konto auf dem iPad.
    (Alternativ trage ich dir die Client-ID fest in `src/config.js` ein, dann entfällt das Einfügen.)
 4. Box per Bluetooth mit dem iPad verbinden.
 5. **Spotify-App** öffnen, einen beliebigen Song kurz starten und pausieren.
-6. Zurück in Ohrwurm: **„Geräte suchen“** → das iPad auswählen → **„Testsong abspielen (geheim)“**.
+6. Zurück in der Musik-App: **„Geräte suchen“** → das iPad auswählen → **„Testsong abspielen (geheim)“**.
    Die Musik kommt aus der Box, ein Titel wird nicht angezeigt.
 7. In der Spotify-App: **Einstellungen → Wiedergabe → Autoplay ausschalten**, damit nach dem Song nicht einfach weitergespielt wird.
 8. Einmal **Songliste prüfen → „Fehlende Spotify-Songs suchen“** laufen lassen (≈ 2 Minuten). Danach sind alle
@@ -60,7 +60,7 @@ das eine Konto auf dem iPad.
 
 ### Was sich nicht verstecken lässt
 
-Ohrwurm zeigt während des Songs nie Titel, Interpret oder Cover, und diese Daten stehen auch nicht im Seiteninhalt.
+Die App zeigt während des Songs nie Titel, Interpret oder Cover, und diese Daten stehen auch nicht im Seiteninhalt.
 Diese Stellen steuert aber Spotify bzw. iOS, nicht diese App:
 
 - **Sperrbildschirm und Kontrollzentrum** des iPads zeigen Titel und Cover. Die App hält das Display während des Spiels wach.
