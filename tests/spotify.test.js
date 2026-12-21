@@ -63,14 +63,22 @@ describe('Links erkennen', () => {
 import { isSilenceCandidate } from '../src/lib/spotify/keepalive.js';
 
 describe('Stille-Track zum Wachhalten', () => {
-  const tr = (name, min = 10) => ({ id: 'x', name, duration_ms: min * 60000 });
-  it('erkennt eindeutige Stille-Titel', () => {
-    for (const n of ['10 Minutes of Silence', 'Silent Track', '30 Minuten Stille', '30 Minutes of Pure Silence', 'Silence 10 Minutes'])
+  const tr = (name, min = 10, artist = 'Some Artist', album = 'Album') => ({
+    id: 'x', name, duration_ms: min * 60000, artists: [{ name: artist }], album: { name: album },
+  });
+  it('erkennt Stille-Titel, auch mit Klammern und Zusätzen', () => {
+    for (const n of ['10 Minutes of Silence', 'Silent Track', '30 Minuten Stille', 'Silence (10 Minutes)', 'Silence - 1 Hour', 'Pure Silence 5 min'])
       expect(isSilenceCandidate(tr(n)), n).toBe(true);
   });
-  it('lehnt echte Songs ab', () => {
-    for (const n of ['Enjoy the Silence', 'Silent Night', 'Sound of Silence', 'Silent Lucidity', 'The Sound of Silence', 'Stille Nacht', 'Silence', 'Stille'])
-      expect(isSilenceCandidate(tr(n)), n).toBe(false);
+  it('„Silence“ allein nur, wenn der Interpret auch nach Stille klingt', () => {
+    expect(isSilenceCandidate(tr('Silence', 10, 'Silence Recordings'))).toBe(true);
+    expect(isSilenceCandidate(tr('Silence', 10, 'Delerium', 'Karma'))).toBe(false);
+    expect(isSilenceCandidate(tr('Silence', 3, 'Marshmello', 'Silence'))).toBe(false);
+    expect(isSilenceCandidate(tr('Silence', 7, 'Delerium', 'Silence'))).toBe(false);
   });
-  it('zu kurze Tracks zählen nicht', () => expect(isSilenceCandidate(tr('Silence', 1))).toBe(false));
+  it('lehnt echte Songs ab', () => {
+    for (const [n, a] of [['Enjoy the Silence', 'Depeche Mode'], ['Silent Night', 'Bing Crosby'], ['The Sound of Silence', 'Simon & Garfunkel'], ['Silent Lucidity', 'Queensrÿche'], ['Stille Nacht', 'Heintje'], ['Silence', 'Delerium']])
+      expect(isSilenceCandidate(tr(n, 6, a, 'Greatest Hits')), n).toBe(false);
+  });
+  it('zu kurze Tracks zählen nicht', () => expect(isSilenceCandidate(tr('10 Minutes of Silence', 1))).toBe(false));
 });

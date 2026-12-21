@@ -1,9 +1,9 @@
 # Musik – das Familien-Musikquiz
 
-Eine Web-App fürs iPad: Sie spielt über Spotify Songs auf der Bluetooth-Box ab, ohne Titel oder Interpret
-zu verraten. Alle schreiben auf Papier mit, danach wird auf dem iPad aufgedeckt und die App zählt die Punkte.
-
-**Modi:** Stopp! · Schnell erkennen · Musik-Bingo (echtes Glücksrad und Papierkarten auf dem Tisch, die App spielt den Song und dreht die Lösungskarte um; Druckvorlage Leicht/Schwer) · Zeitleiste
+Eine Web-App fürs iPad mit genau einer Funktion: Sie spielt zufällig einen Song aus der Liste (über 2000 Songs)
+über Spotify auf der Bluetooth-Box ab, ohne Titel oder Interpret zu verraten. Danach dreht man die Karte um und sieht die Lösung
+(Jahr, Titel, Interpret, Jahrzehnt, Band/Solo/Duett, Genre). Antworten schreibt die Familie selbst auf Papier.
+Es gibt keine Spielmodi, Spieler oder Punkte. Kein Song kommt doppelt, bis alle gespielt sind.
 
 ---
 
@@ -55,8 +55,7 @@ das eine Konto auf dem iPad.
 6. Zurück in der Musik-App: **„Geräte suchen“** → das iPad auswählen → **„Testsong abspielen (geheim)“**.
    Die Musik kommt aus der Box, ein Titel wird nicht angezeigt.
 7. In der Spotify-App: **Einstellungen → Wiedergabe → Autoplay ausschalten**, damit nach dem Song nicht einfach weitergespielt wird.
-8. Optional: **Songliste prüfen → „Fehlende Spotify-Songs suchen“**. Bei über 2000 Songs dauert das lange (eher 20–30 Minuten).
-   Nötig ist es nicht, denn jeder Song wird beim ersten Abspielen automatisch gesucht. Falsche Treffer (Live- oder Karaoke-Versionen) kannst du per 🔗 ersetzen.
+8. Jeder Song wird beim ersten Abspielen automatisch bei Spotify gesucht, eine Vorarbeit ist nicht nötig.
 
 ### Was sich nicht verstecken lässt
 
@@ -106,7 +105,6 @@ Diese Stellen steuert aber Spotify bzw. iOS, nicht diese App:
 
 - `year` ist das **Original-Erscheinungsjahr** (nicht das Remaster-Datum von Spotify).
 - `spotifyId: null` heißt: Die App sucht den Song beim ersten Abspielen und merkt sich den Treffer.
-  Über „Songliste prüfen → Liste exportieren“ lassen sich die gefundenen IDs fest eintragen.
 - Welche Jahre und Textanfänge du nachprüfen solltest, steht in [SONGS-PRUEFEN.md](SONGS-PRUEFEN.md).
 
 ## Entwickeln
@@ -114,7 +112,7 @@ Diese Stellen steuert aber Spotify bzw. iOS, nicht diese App:
 ```bash
 npm install
 npm run dev      # lokaler Server
-npm test         # Unit-Tests (Punkte, Bingo, Stapel, Spotify-Hilfsfunktionen)
+npm test         # Unit-Tests (Ziehen ohne Wiederholung, Songliste, Spotify-Hilfsfunktionen)
 npm run build    # Produktions-Build nach dist/
 ```
 
@@ -126,14 +124,9 @@ Hinweis: Spotify erlaubt als Redirect-URI kein `localhost`, nur `http://127.0.0.
 ```
 src/
 ├─ data/songs.json            kuratierte Songliste
-├─ lib/game/                  Spiellogik ohne Oberfläche (getestet)
-│  ├─ scoring.js              Punkte, Jahrestabelle, Rangliste
-│  ├─ bingo.js                Karten, Kategorien, Kreuze, Gewinnlinien
-│  ├─ deck.js                 Filter, Mischen, keine Wiederholung
-│  ├─ timeline.js             Zeitleiste
-│  └─ state.svelte.js         Spielablauf aller Modi (gespeichert im localStorage)
-├─ lib/spotify/               PKCE-Login, API-Hülle, Connect-Steuerung, Suche, Playlist-Import
+├─ lib/deck.js                Zufällig ziehen ohne Wiederholung, Gespielt-Liste und Timer-Wahl im localStorage
+├─ lib/spotify/               PKCE-Login, API-Hülle, Connect-Steuerung, Suche
 ├─ lib/playback.svelte.js     Wiedergabe-Status für die Oberfläche (ohne Titel!)
-├─ components/                Equalizer, Wendekarte, Countdown, Spielansichten
-└─ screens/                   Start, Einstellungen, Neues Spiel, Spiel, Siegerehrung, Songliste, Import, Druck, Hilfe
+├─ components/                Equalizer, Wendekarte, Geräte-Hilfe
+└─ screens/                   Start, Abspielen, Einstellungen
 ```

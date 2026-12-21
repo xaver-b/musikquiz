@@ -2,8 +2,8 @@
   import { login, logout, isLoggedIn, getClientId, setClientId, redirectUri, scopeStatus } from '../lib/spotify/auth.js';
   import { getDevices, saveDeviceId, getSavedDeviceId, playTrack, pause } from '../lib/spotify/player.js';
   import { resolveSong } from '../lib/spotify/resolve.js';
-  import { keepAwakeEnabled, setKeepAwake, getOwnSilence, setOwnSilence, findSilenceTrack, forgetSilenceTrack } from '../lib/spotify/keepalive.js';
-  import { builtinSongs } from '../lib/library.js';
+  import { keepAwakeEnabled, setKeepAwake, getOwnSilence, setOwnSilence, findSilenceTrack, forgetSilenceTrack, silenceTrackName } from '../lib/spotify/keepalive.js';
+  import { allSongs } from '../lib/songs.js';
   import { go, toast } from '../lib/ui.svelte.js';
   import Equalizer from '../components/Equalizer.svelte';
 
@@ -65,6 +65,7 @@
   let keepOn = $state(keepAwakeEnabled());
   let ownSilence = $state(getOwnSilence() ? `spotify:track:${getOwnSilence()}` : '');
   let silenceTesting = $state(false);
+  let silenceName = $state(silenceTrackName());
   $effect(() => setKeepAwake(keepOn));
 
   function saveOwnSilence() {
@@ -77,6 +78,7 @@
     try {
       const id = await findSilenceTrack();
       if (!id) throw new Error('Kein Stille-Track gefunden. Bitte unten einen eigenen Link eintragen.');
+      silenceName = silenceTrackName();
       await playTrack(id, { repeat: 'track' });
       testPlaying = true;
       toast('Stille läuft. Hörst du NICHTS? Perfekt. Hörst du Musik → „Anderen suchen“.');
@@ -89,6 +91,7 @@
 
   async function otherSilence() {
     forgetSilenceTrack();
+    silenceName = null;
     toast('Beim nächsten Test wird ein anderer Track gesucht.');
   }
 
@@ -96,7 +99,7 @@
   async function testPlay() {
     testing = true;
     try {
-      const pool = builtinSongs();
+      const pool = allSongs();
       const song = pool[Math.floor(Math.random() * pool.length)];
       const info = await resolveSong(song);
       if (!info) throw new Error('Testsong nicht gefunden, bitte nochmal versuchen.');
@@ -209,7 +212,7 @@
     <h3>iPad wach halten</h3>
     <p class="muted small">
       iOS legt Spotify schlafen, wenn die Musik länger pausiert – dann verschwindet das iPad und die Musik käme nicht mehr
-      aus der Box. Deshalb spielt die App in Pausen (nach ca. 12 Sekunden) einen <strong>Stille-Track</strong> in
+      aus der Box. Deshalb spielt die App in Pausen (nach ca. 3 Sekunden) einen <strong>Stille-Track</strong> in
       Dauerschleife ab. Man hört nichts, aber Spotify bleibt wach.
     </p>
     <label class="row" style="gap:10px; margin:10px 0">
@@ -221,6 +224,10 @@
       <button class="btn ghost" onclick={otherSilence}>Anderen suchen</button>
       {#if testPlaying}<button class="btn" onclick={testStop}>⏸ Stopp</button>{/if}
     </div>
+    <p class="small" style="margin-top:8px">
+      {#if silenceName}✅ Stille-Track: <strong>{silenceName}</strong>
+      {:else}<span class="muted">Noch kein Stille-Track gefunden – einmal auf „Stille testen“ tippen.</span>{/if}
+    </p>
     <details class="small" style="margin-top:10px">
       <summary>Eigenen Stille-Track eintragen</summary>
       <p class="muted">In Spotify einen Track wie „10 Minutes of Silence“ suchen → ··· → Teilen → Link kopieren und hier einfügen.</p>

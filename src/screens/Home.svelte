@@ -1,19 +1,32 @@
 <script>
-  import { store, MODES } from '../lib/game/state.svelte.js';
+  import songs from '../data/songs.json';
   import { isLoggedIn, getClientId } from '../lib/spotify/auth.js';
-  import { go } from '../lib/ui.svelte.js';
+  import { go, toast } from '../lib/ui.svelte.js';
+  import { loadPlayed, resetPlayed, loadSnippet, saveSnippet, SNIPPETS } from '../lib/deck.js';
   import Equalizer from '../components/Equalizer.svelte';
 
   const loggedIn = isLoggedIn();
   const hasClient = !!getClientId();
-  const g = $derived(store.game);
+
+  let snippet = $state(loadSnippet());
+  let playedCount = $state(loadPlayed().length);
+
+  function choose(n) {
+    snippet = n;
+    saveSnippet(n);
+  }
+
+  function reshuffle() {
+    resetPlayed();
+    playedCount = 0;
+    toast('Neu gemischt!');
+  }
 </script>
 
 <div class="screen home">
   <div class="hero">
     <div class="eq"><Equalizer bars={18} /></div>
     <h1 class="logo"><span class="neon-pink">MU</span><span class="neon-cyan">SIK</span></h1>
-    <p class="tag">Das Familien-Musikquiz</p>
   </div>
 
   <button class={['status', { ok: loggedIn }]} onclick={() => go('settings')}>
@@ -27,20 +40,26 @@
   </button>
 
   <div class="main-actions">
-    {#if g && !g.finished}
-      <button class="btn cyan big block" onclick={() => go('game')}>
-        ▶ Weiterspielen <span class="small">({MODES[g.setup.mode].label}, Song {g.round})</span>
-      </button>
-    {/if}
-    <button class="btn primary big block" onclick={() => go('newgame')}>Neues Spiel</button>
+    <button class="btn primary big block" onclick={() => go('play')}>▶ Los geht's</button>
+  </div>
+
+  <div class="snippet">
+    <h2>Song läuft</h2>
+    <div class="chips">
+      {#each SNIPPETS as n (n)}
+        <button class={['chip', { on: snippet === n }]} onclick={() => choose(n)}>
+          {n === 0 ? 'Ganz' : `${n} s`}
+        </button>
+      {/each}
+    </div>
   </div>
 
   <div class="more">
-    <button class="btn" onclick={() => go('songs')}>🎵 Songliste prüfen</button>
-    <button class="btn" onclick={() => go('import')}>➕ Playlist importieren</button>
-    <button class="btn" onclick={() => go('print')}>🖨 Bingo-Karten drucken</button>
-    <button class="btn" onclick={() => go('help')}>❓ Anleitung</button>
-    <button class="btn" onclick={() => go('settings')}>⚙ Einstellungen</button>
+    <p class="muted">{playedCount} von {songs.length} Songs gespielt</p>
+    <div class="row more-btns">
+      <button class="btn small" onclick={reshuffle} disabled={playedCount === 0}>Neu mischen</button>
+      <button class="btn small" onclick={() => go('settings')}>⚙ Einstellungen</button>
+    </div>
   </div>
 </div>
 
@@ -71,13 +90,6 @@
     margin: 40px 0 0;
     letter-spacing: 0.04em;
   }
-  .tag {
-    position: relative;
-    font-size: 1.3rem;
-    color: var(--muted);
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-  }
   .status {
     padding: 10px 20px;
     border-radius: 999px;
@@ -106,10 +118,25 @@
     gap: 14px;
     width: min(520px, 100%);
   }
+  .snippet {
+    display: grid;
+    gap: 10px;
+    justify-items: center;
+  }
+  .snippet h2 {
+    font-size: 1.1rem;
+    color: var(--muted);
+    margin: 0;
+  }
+  .snippet .chips {
+    justify-content: center;
+  }
   .more {
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
     gap: 12px;
+    justify-items: center;
+  }
+  .more-btns {
     justify-content: center;
   }
 </style>

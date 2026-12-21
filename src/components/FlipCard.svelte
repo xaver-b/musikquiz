@@ -1,11 +1,9 @@
 <script>
-  import { decadeLabel, decadeOf } from '../lib/game/deck.js';
-  // bingo: statt der ersten Wörter die drei Bingo-Chips zeigen (Jahrzehnt, Band/Solo/Duett, Vor 2000)
+  import { decadeLabel, decadeOf } from '../lib/deck.js';
   // onflip: Karte ist antippbar und dreht sich dann um
-  let { song, flipped = false, compact = false, bingo = false, onflip = null } = $props();
+  let { song, flipped = false, compact = false, onflip = null } = $props();
   const ACT = { band: 'Band', solo: 'Solo', duett: 'Duett' };
 
-  // Inhalt der Rückseite erst beim Aufdecken erzeugen – vorher steht er nirgends im Dokument.
   const lyricsUrl = $derived(
     `https://www.google.com/search?q=${encodeURIComponent(`${song.title} ${song.artist} songtext`)}`,
   );
@@ -16,34 +14,21 @@
   <div class={['card', { flipped: flipped }]}>
     <div class="face front">
       <div class="disc"><span>?</span></div>
-      <p class="muted">{onflip ? 'Tippe auf die Karte zum Umdrehen' : 'Tippe auf „Aufdecken“'}</p>
+      <p class="muted">Tippe auf die Karte zum Umdrehen</p>
     </div>
     <div class="face back">
+      <!-- Inhalt der Rückseite erst beim Aufdecken erzeugen – vorher steht er nirgends im Dokument. -->
       {#if flipped}
-      <div class="year">{song.year}</div>
-      <div class="title">{song.title}</div>
-      <div class="artist">{song.artist}</div>
-      {#if !bingo}
-        {#if song.firstWords}
-          <div class="words">„{song.firstWords} …“</div>
-        {:else}
-          <div class="words muted">(keine erste-5-Wörter-Wertung)</div>
-        {/if}
-      {/if}
-      <div class="meta">
-        {#if bingo}
+        <div class="year">{song.year}</div>
+        <div class="title">{song.title}</div>
+        <div class="artist">{song.artist}</div>
+        <div class="meta">
           <span>Jahrzehnt: {decadeLabel(decadeOf(song.year))}</span>
           <span>{ACT[song.act] || 'Solo'}</span>
           <span>Vor 2000: {song.year < 2000 ? 'Ja' : 'Nein'}</span>
-        {:else}
-          <span>{decadeLabel(decadeOf(song.year))}</span>
-          <span>{song.genre}</span>
-          {#if song.act}<span>{ACT[song.act]}</span>{/if}
-        {/if}
-        {#if song.yearUncertain}<span class="badge" title={song.note || ''}>Jahr unsicher</span>{/if}
-        {#if song.firstWordsUncertain}<span class="badge">Text unsicher</span>{/if}
-      </div>
-      <a class="lyrics" href={lyricsUrl} target="_blank" rel="noopener">Songtext nachschauen ↗</a>
+          {#if song.genre}<span>{song.genre}</span>{/if}
+        </div>
+        <a class="lyrics" href={lyricsUrl} target="_blank" rel="noopener">Songtext nachschauen ↗</a>
       {/if}
     </div>
   </div>
@@ -134,12 +119,6 @@
     font-size: clamp(1.2rem, 3vw, 1.5rem);
     font-weight: 600;
     color: var(--cyan);
-  }
-  .words {
-    font-style: italic;
-    color: var(--lime);
-    font-size: 1.15rem;
-    margin-top: 4px;
   }
   .meta {
     display: flex;

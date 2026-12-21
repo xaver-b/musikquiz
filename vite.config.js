@@ -16,7 +16,7 @@ export default defineConfig({
       manifest: {
         name: 'Musik – Familien-Musikquiz',
         short_name: 'Musik',
-        description: 'Das Familien-Musikquiz mit Spotify',
+        description: 'Spielt zufällige Songs über Spotify und dreht die Lösungskarte um',
         lang: 'de',
         theme_color: '#0a0612',
         background_color: '#0a0612',

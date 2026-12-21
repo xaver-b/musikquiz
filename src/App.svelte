@@ -1,15 +1,17 @@
 <script>
   import Home from './screens/Home.svelte';
+  import Play from './screens/Play.svelte';
   import Settings from './screens/Settings.svelte';
-  import NewGame from './screens/NewGame.svelte';
-  import Game from './screens/Game.svelte';
-  import Songs from './screens/Songs.svelte';
-  import Import from './screens/Import.svelte';
-  import Print from './screens/Print.svelte';
-  import Help from './screens/Help.svelte';
   import { ui } from './lib/ui.svelte.js';
 
-  const screens = { home: Home, settings: Settings, newgame: NewGame, game: Game, songs: Songs, import: Import, print: Print, help: Help };
+  // Alter Spielstand aus früheren Versionen wird nicht mehr gebraucht
+  try {
+    localStorage.removeItem('mq.game');
+  } catch {
+    /* egal */
+  }
+
+  const screens = { home: Home, play: Play, settings: Settings };
   const Screen = $derived(screens[ui.screen] || Home);
 </script>
 

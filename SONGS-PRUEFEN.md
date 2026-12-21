@@ -1,6 +1,6 @@
 # Songliste: bitte nachprüfen
 
-In der App unter **Songliste prüfen** kannst du Jahr und Textanfang direkt korrigieren (Filter „Unsicher markiert“). Die Korrekturen bleiben auf dem iPad gespeichert; mit „Liste exportieren“ bekommst du eine neue `songs.json`, die ich ins Repo übernehmen kann.
+Korrekturen an Jahr oder Angaben bitte an Claude schicken, ich trage sie in `songs.json` ein.
 
 ## Unsichere Jahre (19)
 
@@ -81,9 +81,9 @@ Bei diesen Songs gibt es keine „erste 5 Wörter“-Wertung, bis du den Text er
 
 Die Liste wurde von mehreren KI-Agenten erstellt und in einem zweiten Blindtest gegengeprüft. Bei Widersprüchen habe ich (Claude Opus) entschieden. Die Jahre stammen aus dem Gedächtnis, nicht aus einer Datenbank. Bei 372 neuen Songs ist das Jahr **unsicher**. Meist liegen Album, Single und Hit-Jahr auseinander.
 
-Regel: Eingetragen ist das Jahr der **ersten Veröffentlichung** (Album oder Single). Den Filter „Unsicher markiert“ findest du in der App unter **Songliste prüfen**.
+Regel: Eingetragen ist das Jahr der **ersten Veröffentlichung** (Album oder Single).
 
-Nur 303 der neuen Songs haben „erste 5 Wörter“. Bei den anderen gibt es im Stopp-Modus für die Wörter keine Punkte.
+Nur 303 der neuen Songs haben „erste 5 Wörter“. 
 
 ### 1960er (29)
 

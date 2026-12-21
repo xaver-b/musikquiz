@@ -11,10 +11,12 @@ export const playback = $state({
   songId: null,
   deviceName: null,
   startedAt: 0,
+  // Wachhalten in Pausen: off | waiting | active | missing (kein Stille-Track) | failed
+  keepAlive: 'off',
 });
 
 // Nach so vielen Sekunden Pause startet die Stille, damit das iPad nicht einschläft
-const KEEPALIVE_AFTER_MS = 12000;
+const KEEPALIVE_AFTER_MS = 3000;
 
 let token = 0;
 let trackId = null; // aktueller Song-Track
@@ -57,6 +59,7 @@ export async function startSong(song) {
     playingSince = Date.now();
     silent = false;
     playback.deviceName = device.name;
+    playback.keepAlive = 'off';
     playback.status = 'playing';
     playback.startedAt = Date.now();
     return true;
@@ -72,12 +75,18 @@ async function startSilence(my) {
   if (!keepAwakeEnabled()) return;
   try {
     const id = await findSilenceTrack();
-    if (!id || my !== token || playback.status !== 'paused') return;
+    if (my !== token || playback.status !== 'paused') return;
+    if (!id) {
+      playback.keepAlive = 'missing';
+      return;
+    }
     await playTrack(id, { repeat: 'track' });
     if (my !== token) return;
     silent = true;
+    playback.keepAlive = 'active';
   } catch (e) {
     console.warn('Stille konnte nicht gestartet werden', e);
+    if (my === token) playback.keepAlive = 'failed';
   }
 }
 
@@ -93,7 +102,10 @@ export async function pauseSong() {
   } catch (e) {
     if (was === 'playing') console.warn('Pause fehlgeschlagen', e);
   }
-  if (my === token && trackId) keepTimer = setTimeout(() => startSilence(my), KEEPALIVE_AFTER_MS);
+  if (my === token && trackId && keepAwakeEnabled()) {
+    playback.keepAlive = 'waiting';
+    keepTimer = setTimeout(() => startSilence(my), KEEPALIVE_AFTER_MS);
+  }
 }
 
 export async function resumeSong() {
@@ -108,6 +120,7 @@ export async function resumeSong() {
     }
     if (my !== token) return;
     playingSince = Date.now();
+    playback.keepAlive = 'off';
     playback.status = 'playing';
   } catch (e) {
     fail(e);
@@ -141,6 +154,7 @@ export function resetPlayback() {
   silent = false;
   trackId = null;
   playback.status = 'idle';
+  playback.keepAlive = 'off';
   playback.error = null;
   playback.songId = null;
 }

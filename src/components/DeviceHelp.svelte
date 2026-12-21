@@ -11,6 +11,25 @@
   }
   const icon = (d) => (d.type === 'Tablet' ? '📱' : d.type === 'Speaker' ? '🔊' : d.type === 'Computer' ? '💻' : '🎵');
   const others = $derived((error.devices || []).filter((d) => !d.is_restricted));
+
+  // Spotify wecken: Die App öffnet Spotify (das geht auf dem iPad nur im Vordergrund).
+  // Sobald man zurück in die App wechselt, wird automatisch nochmal abgespielt.
+  let waking = $state(false);
+  function wake() {
+    waking = true;
+    location.href = 'spotify:';
+  }
+  $effect(() => {
+    if (!waking) return;
+    const onVisible = () => {
+      if (document.visibilityState === 'visible') {
+        waking = false;
+        setTimeout(() => onretry?.(), 600);
+      }
+    };
+    document.addEventListener('visibilitychange', onVisible);
+    return () => document.removeEventListener('visibilitychange', onVisible);
+  });
 </script>
 
 <div class="panel help">
@@ -30,17 +49,18 @@
     <h3>Spotify Premium nötig</h3>
     <p>Die Fernsteuerung funktioniert nur mit einem Premium-Konto.</p>
   {:else if error.kind === 'asleep'}
-    <h3>📱 Das iPad ist eingeschlafen</h3>
-    <p>{error.message} Das passiert, wenn Spotify auf dem iPad länger pausiert war – iOS legt die App dann schlafen.</p>
-    <ol class="steps">
-      <li>
-        Spotify auf dem iPad kurz öffnen:
-        <a href="spotify:" class="btn small cyan" style="margin-left:8px">Spotify öffnen</a>
-      </li>
-      <li>Dort irgendeinen Song kurz antippen, damit er läuft.</li>
-      <li>Zurück zum Quiz wechseln und auf <strong>„Nochmal versuchen“</strong> tippen.</li>
+    <h3>📱 Spotify auf dem iPad schläft</h3>
+    <p>{error.message}</p>
+    <button class="btn primary big block wake" onclick={wake}>🔔 Spotify wecken</button>
+    <ol class="steps small">
+      <li>Tippe auf <strong>„Spotify wecken“</strong>. Spotify öffnet sich.</li>
+      <li>Sofort wieder zurück in diese App wechseln (am Rand nach oben wischen oder App-Umschalter).</li>
+      <li>Der Song startet dann <strong>von selbst</strong>.</li>
     </ol>
-    <p class="small muted">Die Musik läuft weiter über das iPad – die App weicht nicht von selbst auf Alexa oder den PC aus.</p>
+    <p class="small muted">
+      Ganz im Hintergrund öffnen geht leider nicht – iOS erlaubt einer Web-App nicht, andere Apps unsichtbar zu starten.
+      Die App weicht nie von selbst auf Alexa oder den PC aus.
+    </p>
     {#if others.length}
       <details class="small">
         <summary>Stattdessen auf einem anderen Gerät spielen</summary>
@@ -71,8 +91,8 @@
         <a href="spotify:" class="btn small cyan" style="margin-left:8px">Spotify öffnen</a>
       </li>
       <li>Dort irgendeinen Song starten und <strong>laufen lassen</strong> (nicht pausieren – sonst legt iOS Spotify schlafen und das iPad verschwindet aus der Liste).</li>
-      <li>Prüfen: In der Spotify-App muss <strong>dasselbe Konto</strong> angemeldet sein wie hier im Quiz.</li>
-      <li>Zurück zum Quiz wechseln und auf „Nochmal versuchen“ tippen.</li>
+      <li>Prüfen: In der Spotify-App muss <strong>dasselbe Konto</strong> angemeldet sein wie hier in der App.</li>
+      <li>Zurück zu dieser App wechseln und auf „Nochmal versuchen“ tippen.</li>
     </ol>
     <p class="small muted">
       Tipp: Spotify schläft nach einigen Minuten ohne Musik ein. Dann einfach Schritt 2–4 wiederholen.
@@ -87,6 +107,9 @@
 </div>
 
 <style>
+  .wake {
+    margin: 10px 0 14px;
+  }
   .help {
     max-width: 680px;
     margin: 0 auto;

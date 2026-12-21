@@ -1,7 +1,6 @@
-// Navigation zwischen den Bildschirmen und kurze Hinweise.
+// Navigation zwischen den Bildschirmen (home, play, settings) und kurze Hinweise.
 export const ui = $state({
-  screen: 'home',
-  overlay: null, // 'scores' | 'cards' | 'menu' | null
+  screen: 'home', // 'home' | 'play' | 'settings'
   toast: null,
 });
 
@@ -9,7 +8,6 @@ let toastTimer;
 
 export function go(screen) {
   ui.screen = screen;
-  ui.overlay = null;
   window.scrollTo({ top: 0 });
 }
 
