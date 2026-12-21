@@ -61,6 +61,8 @@ export async function login() {
     scope: SCOPES.join(' '),
     redirect_uri: redirectUri(),
     code_challenge_method: 'S256',
+    // Zustimmungsseite immer zeigen, damit alle Berechtigungen neu erteilt werden
+    show_dialog: 'true',
     code_challenge: await challengeFrom(verifier),
     state,
   });
@@ -164,6 +166,18 @@ export async function getAccessToken({ forceRefresh = false } = {}) {
     })
     .finally(() => (refreshing = null));
   return refreshing;
+}
+
+/** Welche der benötigten Berechtigungen hat Spotify tatsächlich erteilt? */
+export function scopeStatus() {
+  const t = readToken();
+  if (!t) return null;
+  const granted = new Set((t.scope || '').split(/\s+/).filter(Boolean));
+  return SCOPES.map((s) => ({ scope: s, ok: granted.has(s) }));
+}
+
+export function missingScopes() {
+  return (scopeStatus() || []).filter((s) => !s.ok).map((s) => s.scope);
 }
 
 export function isLoggedIn() {

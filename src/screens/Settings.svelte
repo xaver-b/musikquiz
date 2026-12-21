@@ -1,5 +1,5 @@
 <script>
-  import { login, logout, isLoggedIn, getClientId, setClientId, redirectUri } from '../lib/spotify/auth.js';
+  import { login, logout, isLoggedIn, getClientId, setClientId, redirectUri, scopeStatus } from '../lib/spotify/auth.js';
   import { getDevices, saveDeviceId, getSavedDeviceId, playTrack, pause } from '../lib/spotify/player.js';
   import { resolveSong } from '../lib/spotify/resolve.js';
   import { builtinSongs } from '../lib/library.js';
@@ -8,6 +8,18 @@
 
   let clientId = $state(getClientId());
   let loggedIn = $state(isLoggedIn());
+  const scopes = scopeStatus();
+  const scopeNames = {
+    'user-read-playback-state': 'Wiedergabe lesen (Geräte finden)',
+    'user-modify-playback-state': 'Wiedergabe steuern (Play/Pause)',
+    'playlist-read-private': 'Eigene Playlists lesen',
+    'playlist-read-collaborative': 'Gemeinsame Playlists lesen',
+  };
+
+  async function relogin() {
+    logout();
+    await doLogin();
+  }
   let devices = $state(null);
   let selected = $state(getSavedDeviceId());
   let testing = $state(false);
@@ -102,7 +114,21 @@
     <h3>2. Anmelden</h3>
     {#if loggedIn}
       <p><span class="badge ok">Verbunden</span></p>
-      <button class="btn small ghost" onclick={doLogout}>Abmelden</button>
+      {#if scopes}
+        <p class="small" style="margin-bottom:6px">Von Spotify erteilte Berechtigungen:</p>
+        <ul class="scopes small">
+          {#each scopes as s}
+            <li>{s.ok ? '✅' : '❌'} {scopeNames[s.scope] || s.scope}</li>
+          {/each}
+        </ul>
+        {#if scopes.some((s) => !s.ok)}
+          <p class="notice small">Es fehlen Berechtigungen. Tippe auf „Neu anmelden“ und bestätige bei Spotify mit „Zustimmen“.</p>
+        {/if}
+      {/if}
+      <div class="row">
+        <button class="btn small primary" onclick={relogin}>Neu anmelden</button>
+        <button class="btn small ghost" onclick={doLogout}>Abmelden</button>
+      </div>
     {:else}
       <p class="muted small">
         Wichtig: Auf dem iPad die App zuerst „Zum Home-Bildschirm“ hinzufügen und dort öffnen, dann hier anmelden.
@@ -183,6 +209,11 @@
   .dev.on {
     border-color: var(--cyan);
     box-shadow: 0 0 16px rgba(34, 230, 255, 0.4);
+  }
+  .scopes {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 12px;
   }
   ul li {
     margin-bottom: 8px;

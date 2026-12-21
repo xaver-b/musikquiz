@@ -20,6 +20,10 @@
     <h3>Nicht mit Spotify verbunden</h3>
     <p>Bitte zuerst in den Einstellungen bei Spotify anmelden.</p>
     <div class="row"><button class="btn primary" onclick={() => go('settings')}>Zu den Einstellungen</button></div>
+  {:else if error.kind === 'scope'}
+    <h3>Spotify-Berechtigung fehlt</h3>
+    <p>{error.message}</p>
+    <div class="row"><button class="btn primary" onclick={() => go('settings')}>Zu den Einstellungen</button></div>
   {:else if error.kind === 'premium'}
     <h3>Spotify Premium nötig</h3>
     <p>Die Fernsteuerung funktioniert nur mit einem Premium-Konto.</p>

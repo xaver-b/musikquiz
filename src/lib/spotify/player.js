@@ -12,7 +12,12 @@ export class DeviceError extends Error {
 }
 
 export async function getDevices() {
-  const data = await spotify('/me/player/devices');
+  let data;
+  try {
+    data = await spotify('/me/player/devices');
+  } catch (e) {
+    throw translate(e);
+  }
   return data?.devices ?? [];
 }
 
@@ -60,6 +65,7 @@ let repeatOffDone = false;
 
 function translate(e) {
   if (e instanceof SpotifyError) {
+    if (e.reason === 'SCOPE') return new DeviceError('scope', e.message);
     if (e.reason === 'PREMIUM_REQUIRED' || (e.status === 403 && /premium/i.test(e.message)))
       return new DeviceError('premium', 'Für die Steuerung braucht Spotify ein Premium-Konto.');
     if (e.status === 404 || e.reason === 'NO_ACTIVE_DEVICE')

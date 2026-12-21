@@ -50,6 +50,13 @@ export async function spotify(path, { method = 'GET', query, body, retry = 2 } =
     }
     if (!res.ok) {
       const msg = data?.error?.message || `Spotify-Fehler ${res.status}`;
+      if (res.status === 403 && /insufficient client scope/i.test(msg)) {
+        throw new SpotifyError(
+          403,
+          'Spotify hat der App eine Berechtigung nicht erteilt („Insufficient client scope“). Bitte in den Einstellungen abmelden und neu anmelden.',
+          'SCOPE',
+        );
+      }
       throw new SpotifyError(res.status, msg, data?.error?.reason);
     }
     return data;
