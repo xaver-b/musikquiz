@@ -1,5 +1,5 @@
 // Dünne Hülle um die Spotify Web API: Token, Wiederholung bei 401/429, Fehlertexte.
-import { getAccessToken } from './auth.js';
+import { getAccessToken, missingScopes } from './auth.js';
 
 const BASE = 'https://api.spotify.com/v1';
 
@@ -51,9 +51,12 @@ export async function spotify(path, { method = 'GET', query, body, retry = 2 } =
     if (!res.ok) {
       const msg = data?.error?.message || `Spotify-Fehler ${res.status}`;
       if (res.status === 403 && /insufficient client scope/i.test(msg)) {
+        const missing = missingScopes();
         throw new SpotifyError(
           403,
-          'Spotify hat der App eine Berechtigung nicht erteilt („Insufficient client scope“). Bitte in den Einstellungen abmelden und neu anmelden.',
+          missing.length
+            ? 'Spotify hat der App eine Berechtigung nicht erteilt („Insufficient client scope“). Bitte in den Einstellungen auf „Neu anmelden“ tippen.'
+            : `Spotify lehnt diesen Aufruf ab (${method} ${path}, „Insufficient client scope“). Neu anmelden hilft hier nicht – bitte diese Meldung als Screenshot schicken.`,
           'SCOPE',
         );
       }

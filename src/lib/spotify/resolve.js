@@ -79,7 +79,7 @@ export function scoreCandidate(song, t) {
 
 async function search(q) {
   const data = await spotify('/search', {
-    query: { q, type: 'track', limit: 10, market: 'from_token' },
+    query: { q, type: 'track', limit: 10, market: 'DE' },
   });
   return data?.tracks?.items ?? [];
 }
