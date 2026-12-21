@@ -32,12 +32,19 @@ describe('Geräteauswahl', () => {
   const ipad = { id: 'ipad', name: 'iPad', type: 'Tablet', is_active: false };
   const phone = { id: 'phone', name: 'Handy', type: 'Smartphone', is_active: true };
 
+  const echo = { id: 'echo', name: 'Echo Dot', type: 'Speaker', is_active: true };
   it('keine Geräte', () => expect(pickDevice([], null).error).toBe('none'));
-  it('einziges Gerät', () => expect(pickDevice([ipad], null).device.id).toBe('ipad'));
+  it('einziges iPad', () => expect(pickDevice([ipad], null).device.id).toBe('ipad'));
   it('gespeichertes Gerät hat Vorrang', () => expect(pickDevice([ipad, phone], 'ipad').device.id).toBe('ipad'));
-  it('sonst das aktive', () => expect(pickDevice([ipad, phone], null).device.id).toBe('phone'));
-  it('mehrere ohne aktives → auswählen', () =>
-    expect(pickDevice([ipad, { ...phone, is_active: false }], null).error).toBe('choose'));
+  it('iPad eingeschlafen → NICHT auf Alexa ausweichen', () => {
+    expect(pickDevice([echo], 'ipad').error).toBe('asleep');
+    expect(pickDevice([], 'ipad').error).toBe('asleep');
+  });
+  it('ohne Speicherung: genau ein iPad/Handy wird genommen, auch wenn Alexa aktiv ist', () =>
+    expect(pickDevice([echo, ipad], null).device.id).toBe('ipad'));
+  it('nur Lautsprecher/PC → auswählen lassen', () =>
+    expect(pickDevice([echo, { id: 'pc', type: 'Computer' }], null).error).toBe('choose'));
+  it('iPad und Handy → auswählen', () => expect(pickDevice([ipad, phone], null).error).toBe('choose'));
   it('nur gesperrte Geräte', () =>
     expect(pickDevice([{ ...ipad, is_restricted: true }], null).error).toBe('restricted'));
 });
@@ -51,4 +58,19 @@ describe('Links erkennen', () => {
   it('Playlist', () => {
     expect(parsePlaylistId('https://open.spotify.com/playlist/37i9dQZF1DXbTxeAdrVG2l?si=x')).toBe('37i9dQZF1DXbTxeAdrVG2l');
   });
+});
+
+import { isSilenceCandidate } from '../src/lib/spotify/keepalive.js';
+
+describe('Stille-Track zum Wachhalten', () => {
+  const tr = (name, min = 10) => ({ id: 'x', name, duration_ms: min * 60000 });
+  it('erkennt eindeutige Stille-Titel', () => {
+    for (const n of ['10 Minutes of Silence', 'Silent Track', '30 Minuten Stille', '30 Minutes of Pure Silence', 'Silence 10 Minutes'])
+      expect(isSilenceCandidate(tr(n)), n).toBe(true);
+  });
+  it('lehnt echte Songs ab', () => {
+    for (const n of ['Enjoy the Silence', 'Silent Night', 'Sound of Silence', 'Silent Lucidity', 'The Sound of Silence', 'Stille Nacht', 'Silence', 'Stille'])
+      expect(isSilenceCandidate(tr(n)), n).toBe(false);
+  });
+  it('zu kurze Tracks zählen nicht', () => expect(isSilenceCandidate(tr('Silence', 1))).toBe(false));
 });

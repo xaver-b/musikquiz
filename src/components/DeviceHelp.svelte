@@ -6,9 +6,11 @@
   let { error, onretry, onskip } = $props();
 
   function choose(d) {
-    saveDeviceId(d.id);
+    saveDeviceId(d.id, d.name);
     onretry?.();
   }
+  const icon = (d) => (d.type === 'Tablet' ? '📱' : d.type === 'Speaker' ? '🔊' : d.type === 'Computer' ? '💻' : '🎵');
+  const others = $derived((error.devices || []).filter((d) => !d.is_restricted));
 </script>
 
 <div class="panel help">
@@ -27,14 +29,35 @@
   {:else if error.kind === 'premium'}
     <h3>Spotify Premium nötig</h3>
     <p>Die Fernsteuerung funktioniert nur mit einem Premium-Konto.</p>
+  {:else if error.kind === 'asleep'}
+    <h3>📱 Das iPad ist eingeschlafen</h3>
+    <p>{error.message} Das passiert, wenn Spotify auf dem iPad länger pausiert war – iOS legt die App dann schlafen.</p>
+    <ol class="steps">
+      <li>
+        Spotify auf dem iPad kurz öffnen:
+        <a href="spotify:" class="btn small cyan" style="margin-left:8px">Spotify öffnen</a>
+      </li>
+      <li>Dort irgendeinen Song kurz antippen, damit er läuft.</li>
+      <li>Zurück zum Quiz wechseln und auf <strong>„Nochmal versuchen“</strong> tippen.</li>
+    </ol>
+    <p class="small muted">Die Musik läuft weiter über das iPad – die App weicht nicht von selbst auf Alexa oder den PC aus.</p>
+    {#if others.length}
+      <details class="small">
+        <summary>Stattdessen auf einem anderen Gerät spielen</summary>
+        <div class="grid" style="margin-top:8px">
+          {#each others as d}
+            <button class="btn small block" onclick={() => choose(d)}>{icon(d)} {d.name}</button>
+          {/each}
+        </div>
+      </details>
+    {/if}
   {:else if error.kind === 'choose'}
     <h3>Auf welchem Gerät soll die Musik laufen?</h3>
     <p class="muted">Wähle das iPad (die Spotify-App, die mit der Box verbunden ist).</p>
     <div class="grid">
       {#each error.devices.filter((d) => !d.is_restricted) as d}
         <button class="btn block" onclick={() => choose(d)}>
-          {d.type === 'Tablet' ? '📱' : d.type === 'Speaker' ? '🔊' : d.type === 'Computer' ? '💻' : '🎵'}
-          {d.name}
+          {icon(d)} {d.name}
         </button>
       {/each}
     </div>

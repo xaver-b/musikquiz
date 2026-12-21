@@ -2,6 +2,7 @@
   import { login, logout, isLoggedIn, getClientId, setClientId, redirectUri, scopeStatus } from '../lib/spotify/auth.js';
   import { getDevices, saveDeviceId, getSavedDeviceId, playTrack, pause } from '../lib/spotify/player.js';
   import { resolveSong } from '../lib/spotify/resolve.js';
+  import { keepAwakeEnabled, setKeepAwake, getOwnSilence, setOwnSilence, findSilenceTrack, forgetSilenceTrack } from '../lib/spotify/keepalive.js';
   import { builtinSongs } from '../lib/library.js';
   import { go, toast } from '../lib/ui.svelte.js';
   import Equalizer from '../components/Equalizer.svelte';
@@ -56,9 +57,39 @@
     }
   }
 
-  function choose(id) {
-    selected = id;
-    saveDeviceId(id);
+  function choose(d) {
+    selected = d.id;
+    saveDeviceId(d.id, d.name);
+  }
+
+  let keepOn = $state(keepAwakeEnabled());
+  let ownSilence = $state(getOwnSilence() ? `spotify:track:${getOwnSilence()}` : '');
+  let silenceTesting = $state(false);
+  $effect(() => setKeepAwake(keepOn));
+
+  function saveOwnSilence() {
+    const id = setOwnSilence(ownSilence);
+    toast(id ? 'Eigener Stille-Track gespeichert.' : 'Eigener Stille-Track entfernt – die App sucht selbst.');
+  }
+
+  async function testSilence() {
+    silenceTesting = true;
+    try {
+      const id = await findSilenceTrack();
+      if (!id) throw new Error('Kein Stille-Track gefunden. Bitte unten einen eigenen Link eintragen.');
+      await playTrack(id, { repeat: 'track' });
+      testPlaying = true;
+      toast('Stille läuft. Hörst du NICHTS? Perfekt. Hörst du Musik → „Anderen suchen“.');
+    } catch (e) {
+      toast(e.message, 'error');
+    } finally {
+      silenceTesting = false;
+    }
+  }
+
+  async function otherSilence() {
+    forgetSilenceTrack();
+    toast('Beim nächsten Test wird ein anderer Track gesucht.');
   }
 
   // Testsong: ein zufälliger Song aus der Liste – Titel wird NICHT angezeigt
@@ -142,7 +173,7 @@
     <h3>3. Wiedergabegerät &amp; Test</h3>
     <p class="muted small">
       Öffne die Spotify-App auf dem iPad (gleiches Konto!), starte einen Song und <strong>lass ihn laufen</strong>. Dann sofort hierher
-      zurück und „Geräte suchen“. Pausiert legt iOS Spotify nach kurzer Zeit schlafen, dann fehlt das iPad in der Liste.
+      zurück und „Geräte suchen“. Pausiert legt iOS Spotify nach kurzer Zeit schlafen, dann fehlt das iPad in der Liste. Wähle hier einmal das iPad – die App merkt es sich und weicht nie von selbst auf Alexa o. ä. aus.
     </p>
     <div class="row">
       <button class="btn" onclick={loadDevices} disabled={!loggedIn || busy}>🔍 Geräte suchen</button>
@@ -154,7 +185,7 @@
       {:else}
         <div class="grid" style="margin-top:12px">
           {#each devices as d}
-            <button class={['dev', { on: selected === d.id }]} disabled={d.is_restricted} onclick={() => choose(d.id)}>
+            <button class={['dev', { on: selected === d.id }]} disabled={d.is_restricted} onclick={() => choose(d)}>
               <strong>{d.name}</strong>
               <span class="muted small">{d.type}{d.is_active ? ' · aktiv' : ''}{d.is_restricted ? ' · nicht steuerbar' : ''}</span>
             </button>
@@ -172,6 +203,32 @@
       <div style="margin-top:12px"><Equalizer /></div>
       <p class="center muted small">Hier steht absichtlich kein Titel.</p>
     {/if}
+  </section>
+
+  <section class="panel">
+    <h3>iPad wach halten</h3>
+    <p class="muted small">
+      iOS legt Spotify schlafen, wenn die Musik länger pausiert – dann verschwindet das iPad und die Musik käme nicht mehr
+      aus der Box. Deshalb spielt die App in Pausen (nach ca. 12 Sekunden) einen <strong>Stille-Track</strong> in
+      Dauerschleife ab. Man hört nichts, aber Spotify bleibt wach.
+    </p>
+    <label class="row" style="gap:10px; margin:10px 0">
+      <input type="checkbox" bind:checked={keepOn} style="width:26px;height:26px" />
+      <span>Stille in Pausen abspielen (empfohlen)</span>
+    </label>
+    <div class="row">
+      <button class="btn" onclick={testSilence} disabled={!loggedIn || silenceTesting}>🔇 Stille testen</button>
+      <button class="btn ghost" onclick={otherSilence}>Anderen suchen</button>
+      {#if testPlaying}<button class="btn" onclick={testStop}>⏸ Stopp</button>{/if}
+    </div>
+    <details class="small" style="margin-top:10px">
+      <summary>Eigenen Stille-Track eintragen</summary>
+      <p class="muted">In Spotify einen Track wie „10 Minutes of Silence“ suchen → ··· → Teilen → Link kopieren und hier einfügen.</p>
+      <div class="row">
+        <input type="text" bind:value={ownSilence} placeholder="https://open.spotify.com/track/…" style="flex:1" />
+        <button class="btn small" onclick={saveOwnSilence}>Speichern</button>
+      </div>
+    </details>
   </section>
 
   <section class="panel">
