@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { drawRandom, decadeOf, decadeLabel } from '../src/lib/deck.js';
+import { drawRandom, decadeOf, decadeLabel, filterSongs, EMPTY_FILTER } from '../src/lib/deck.js';
 import songs from '../src/data/songs.json';
 
 const GENRES = ['Pop', 'Rock', 'Schlager', 'Deutschpop', 'Hip-Hop', 'Dance & Elektro', 'Soul, R&B & Disco'];
@@ -23,10 +23,16 @@ describe('Ziehen ohne Wiederholung', () => {
     expect(ids).toContain(r.id);
     expect(r.played).toEqual([r.id]);
   });
-  it('ignoriert unbekannte IDs in der Gespielt-Liste', () => {
+  it('ignoriert unbekannte IDs beim Ziehen, merkt sie aber', () => {
     const r = drawRandom(ids, ['x', 'a', 'b', 'c']);
     expect(r.id).toBe('d');
     expect(r.reshuffled).toBe(false);
+    expect(r.played).toContain('x');
+  });
+  it('Neu-Mischen einer Auswahl behält Gespielte anderer Auswahl', () => {
+    const r = drawRandom(['a', 'b'], ['x', 'a', 'b']);
+    expect(r.reshuffled).toBe(true);
+    expect(r.played).toEqual(['x', r.id]);
   });
   it('leere Liste liefert null', () => {
     expect(drawRandom([], []).id).toBeNull();
@@ -69,5 +75,21 @@ describe('songs.json', () => {
   it('keine doppelten Songs', () => {
     const keys = songs.map((s) => `${s.title}|${s.artist}`.toLowerCase());
     expect(new Set(keys).size).toBe(keys.length);
+  });
+});
+
+describe('Auswahl-Filter', () => {
+  const songs = [
+    { id: 1, year: 1958, genre: 'Rock', language: 'en' },
+    { id: 2, year: 1985, genre: 'Pop', language: 'de' },
+    { id: 3, year: 2021, genre: 'Hip-Hop', language: 'de' },
+  ];
+  it('leerer Filter = alle Songs', () => {
+    expect(filterSongs(songs, EMPTY_FILTER)).toHaveLength(3);
+  });
+  it('filtert nach Jahrzehnt, Genre und Sprache kombiniert', () => {
+    expect(filterSongs(songs, { decades: [1950, 1980], genres: [], langs: [] }).map((s) => s.id)).toEqual([1, 2]);
+    expect(filterSongs(songs, { decades: [], genres: ['Pop', 'Hip-Hop'], langs: ['de'] }).map((s) => s.id)).toEqual([2, 3]);
+    expect(filterSongs(songs, { decades: [2020], genres: ['Rock'], langs: [] })).toHaveLength(0);
   });
 });

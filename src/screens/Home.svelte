@@ -1,15 +1,39 @@
 <script>
-  import songs from '../data/songs.json';
   import { isLoggedIn, getClientId } from '../lib/spotify/auth.js';
   import { go, toast } from '../lib/ui.svelte.js';
-  import { loadPlayed, resetPlayed, loadSnippet, saveSnippet, SNIPPETS } from '../lib/deck.js';
+  import { allSongs } from '../lib/songs.js';
+  import {
+    loadPlayed, savePlayed, loadSnippet, saveSnippet, SNIPPETS,
+    DECADES, GENRES, LANGS, decadeLabel, loadFilter, saveFilter, filterSongs,
+  } from '../lib/deck.js';
   import Equalizer from '../components/Equalizer.svelte';
 
   const loggedIn = isLoggedIn();
   const hasClient = !!getClientId();
 
   let snippet = $state(loadSnippet());
-  let playedCount = $state(loadPlayed().length);
+  let played = $state(loadPlayed());
+  let filter = $state(loadFilter());
+
+  const songs = allSongs();
+  const pool = $derived(filterSongs(songs, filter));
+  const playedCount = $derived.by(() => {
+    const ids = new Set(pool.map((s) => s.id));
+    return played.filter((id) => ids.has(id)).length;
+  });
+
+  function toggle(key, value) {
+    const list = filter[key];
+    filter = { ...filter, [key]: list.includes(value) ? list.filter((v) => v !== value) : [...list, value] };
+    saveFilter(filter);
+  }
+  function all(key) {
+    filter = { ...filter, [key]: [] };
+    saveFilter(filter);
+  }
+  function countFor(key, value) {
+    return filterSongs(songs, { ...filter, [key]: [value] }).length;
+  }
 
   function choose(n) {
     snippet = n;
@@ -17,8 +41,9 @@
   }
 
   function reshuffle() {
-    resetPlayed();
-    playedCount = 0;
+    const ids = new Set(pool.map((s) => s.id));
+    played = played.filter((id) => !ids.has(id));
+    savePlayed(played);
     toast('Neu gemischt!');
   }
 </script>
@@ -40,7 +65,7 @@
   </button>
 
   <div class="main-actions">
-    <button class="btn primary big block" onclick={() => go('play')}>▶ Los geht's</button>
+    <button class="btn primary big block" onclick={() => go('play')} disabled={!pool.length}>▶ Los geht's</button>
   </div>
 
   <div class="snippet">
@@ -54,8 +79,48 @@
     </div>
   </div>
 
+  <section class="pick">
+    <div class="group">
+      <h2>Jahrzehnte</h2>
+      <div class="chips">
+        <button class={['chip', { on: !filter.decades.length }]} onclick={() => all('decades')}>Alle</button>
+        {#each DECADES as d (d)}
+          <button class={['chip', { on: filter.decades.includes(d) }]} onclick={() => toggle('decades', d)}>
+            {decadeLabel(d)} <small>{countFor('decades', d)}</small>
+          </button>
+        {/each}
+      </div>
+    </div>
+    <div class="group">
+      <h2>Genres</h2>
+      <div class="chips">
+        <button class={['chip', { on: !filter.genres.length }]} onclick={() => all('genres')}>Alle</button>
+        {#each GENRES as g (g)}
+          <button class={['chip', { on: filter.genres.includes(g) }]} onclick={() => toggle('genres', g)}>
+            {g} <small>{countFor('genres', g)}</small>
+          </button>
+        {/each}
+      </div>
+    </div>
+    <div class="group">
+      <h2>Sprache</h2>
+      <div class="chips">
+        <button class={['chip', { on: !filter.langs.length }]} onclick={() => all('langs')}>Alle</button>
+        {#each LANGS as l (l.id)}
+          <button class={['chip', { on: filter.langs.includes(l.id) }]} onclick={() => toggle('langs', l.id)}>
+            {l.label} <small>{countFor('langs', l.id)}</small>
+          </button>
+        {/each}
+      </div>
+    </div>
+    <p class={['total', { none: !pool.length }]}>
+      {#if pool.length}<strong>{pool.length}</strong> Songs in der Auswahl
+      {:else}Keine Songs für diese Auswahl – bitte etwas anderes antippen.{/if}
+    </p>
+  </section>
+
   <div class="more">
-    <p class="muted">{playedCount} von {songs.length} Songs gespielt</p>
+    <p class="muted">{playedCount} von {pool.length} Songs gespielt</p>
     <div class="row more-btns">
       <button class="btn small" onclick={reshuffle} disabled={playedCount === 0}>Neu mischen</button>
       <button class="btn small" onclick={() => go('settings')}>⚙ Einstellungen</button>
@@ -130,6 +195,39 @@
   }
   .snippet .chips {
     justify-content: center;
+  }
+  .pick {
+    display: grid;
+    gap: 16px;
+    width: 100%;
+  }
+  .group {
+    display: grid;
+    gap: 8px;
+    justify-items: center;
+  }
+  .group h2 {
+    font-size: 1.1rem;
+    color: var(--muted);
+    margin: 0;
+  }
+  .group .chips {
+    justify-content: center;
+  }
+  .chip small {
+    opacity: 0.55;
+    font-weight: 600;
+    margin-left: 4px;
+  }
+  .total {
+    margin: 0;
+    font-size: 1.1rem;
+  }
+  .total strong {
+    color: var(--yellow);
+  }
+  .total.none {
+    color: var(--yellow);
   }
   .more {
     display: grid;

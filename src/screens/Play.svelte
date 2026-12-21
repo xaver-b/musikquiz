@@ -4,11 +4,13 @@
   import FlipCard from '../components/FlipCard.svelte';
   import DeviceHelp from '../components/DeviceHelp.svelte';
   import { allSongs } from '../lib/songs.js';
-  import { drawRandom, loadPlayed, savePlayed, loadSnippet } from '../lib/deck.js';
+  import { drawRandom, loadPlayed, savePlayed, loadSnippet, loadFilter, filterSongs } from '../lib/deck.js';
   import { playback, startSong, pauseSong, resumeSong, restartSong, resetPlayback } from '../lib/playback.svelte.js';
   import { go, toast, keepAwake } from '../lib/ui.svelte.js';
 
-  const songs = allSongs();
+  // Nur Songs aus der Auswahl (Jahrzehnte, Genres, Sprache); ist sie leer, alle.
+  const picked = filterSongs(allSongs(), loadFilter());
+  const songs = picked.length ? picked : allSongs();
   const byId = new Map(songs.map((s) => [s.id, s]));
   const snippet = loadSnippet(); // Sekunden, 0 = ganzer Song
   const timed = snippet > 0;
@@ -57,7 +59,7 @@
       loadPlayed(),
     );
     savePlayed(r.played);
-    if (r.reshuffled) toast('Alle Songs gespielt – neu gemischt!');
+    if (r.reshuffled) toast('Alle Songs der Auswahl gespielt – neu gemischt!');
     song = byId.get(r.id);
     number += 1;
     phase = 'playing';
