@@ -85,7 +85,7 @@ Diese Stellen steuert aber Spotify bzw. iOS, nicht diese App:
 
 ## Songliste
 
-`src/data/songs.json` enthält 2322 Songs von 1958 bis 2025, davon 420 deutsche und 88 in anderen Sprachen. Felder:
+`src/data/songs.json` enthält 4477 Songs von 1958 bis 2025, davon 420 deutsche und 88 in anderen Sprachen. Felder:
 
 ```json
 {
